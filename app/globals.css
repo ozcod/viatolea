@@ -327,3 +327,20 @@ body {
 .animate-float       { animation: float 6s ease-in-out infinite; }
 .animate-pulse-soft  { animation: pulse-soft 2.4s ease-in-out infinite; }
 .animate-pulse-ring  { animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+/* ------------------------------------------------------------------ */
+/* Custom utility classes                                              */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .material-symbols-filled-w300 {
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 300;
+  }
+}
