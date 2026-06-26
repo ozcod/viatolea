@@ -40,7 +40,7 @@ export default function WelcomeClient() {
         /* no-op */
       }
     }
-    router.push("/register");
+    router.push("/journey");
   };
 
   return (
@@ -94,11 +94,10 @@ export default function WelcomeClient() {
                 text-primary mb-4 text-center
               "
             >
-              Welcome to your wellness journey!
+              Entdecke jetzt deine Unverträglichkeit!
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed text-center mb-12">
-              I&apos;m your guide to a healthier, more vibrant you. Let&apos;s
-              grow together.
+              Unverträglichkeiten erkennen und verstehen.
             </p>
           </div>
 
@@ -114,11 +113,11 @@ export default function WelcomeClient() {
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-                14 Days of Allergy Symptoms tracking
+                Dein Ernährungs­journal
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Your first two weeks are a zero-pressure exploration of what
-                makes you feel best.
+                Zunächst dokumentierst du für zwei Wochen deine Mahlzeiten und
+                Beschwerden in deinem digitalen Ernährungsjournal.
               </p>
             </div>
 
@@ -132,11 +131,12 @@ export default function WelcomeClient() {
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-                Road to a Healthy Lifestyle
+                Analyse deiner Unverträglichkeit
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Build a sustainable path to a healthy life with personalized
-                daily guidance.
+                Dein persönlicher Ernährungsberater analysiert zusammen mit
+                unseren smarten Algorithmen deine Eingaben und kann deine
+                Unverträglichkeit erkennen.
               </p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function WelcomeClient() {
             organic-shadow
           "
         >
-          <span>Get Started</span>
+          <span>Jetzt Starten</span>
           <span className="material-symbols-outlined" aria-hidden="true">
             arrow_forward
           </span>

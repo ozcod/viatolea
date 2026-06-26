@@ -103,7 +103,10 @@ export default function SplashClient() {
       </div>
 
       {/* ---- Footer CTA ---- */}
-      <div className="w-full pb-2xl animate-fade-in-up" style={{ animationDelay: "0.5s" }}>
+      <div
+        className="w-full pb-2xl animate-fade-in-up"
+        style={{ animationDelay: "0.5s" }}
+      >
         <button
           type="button"
           onClick={handleGetStarted}
