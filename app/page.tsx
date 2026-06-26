@@ -6,5 +6,5 @@ import { redirect } from "next/navigation";
  * user's profile in localStorage and route accordingly.
  */
 export default function Home() {
-  redirect("/splash");
+  redirect("/welcome");
 }
