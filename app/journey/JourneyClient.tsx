@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import BottomNavBar from "../components/BottomNavBar";
+import TopAppBar from "../components/TopAppBar";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -102,42 +104,7 @@ export default function JourneyClient() {
 
   return (
     <div className="bg-mint-surface text-on-surface font-body-md min-h-screen pb-24">
-      {/* TopAppBar */}
-      <header className="bg-mint-surface dark:bg-background w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile py-md">
-        <div className="flex-1">
-          <button
-            onClick={() => router.push("/")}
-            className="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low transition-colors"
-            aria-label="Go to Home"
-          >
-            <span className="material-symbols-outlined text-on-surface text-2xl">
-              home
-            </span>
-          </button>
-        </div>
-        <div className="flex-1 flex justify-center">
-          <Image
-            alt="Viatolea Logo"
-            className="h-8 object-contain"
-            src="/logo.png"
-            width={140}
-            height={32}
-          />
-        </div>
-        <div className="flex-1 flex justify-end">
-          <div className="flex items-center gap-xs bg-tertiary-fixed/20 px-sm py-1 rounded-full border border-tertiary/20">
-            <span
-              className="material-symbols-outlined text-tertiary text-[20px]"
-              style={{ fontVariationSettings: `"FILL" 1` }}
-            >
-              local_fire_department
-            </span>
-            <span className="font-label-lg text-on-tertiary-fixed-variant">
-              {streak}
-            </span>
-          </div>
-        </div>
-      </header>
+      <TopAppBar streak={streak} />
 
       <main className="px-margin-mobile pt-md">
         {/* Summary Section */}
@@ -314,32 +281,7 @@ export default function JourneyClient() {
           </div>
         </div>
 
-        {/* BottomNavBar */}
-        <footer className="fixed bottom-0 left-0 right-0 z-50 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-lg rounded-t-xl">
-          <nav className="max-w-md mx-auto px-margin-mobile py-4 flex justify-around items-center">
-            <button className="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed-variant rounded-full px-4 py-1 bounce-effect scale-110">
-              <span
-                className="material-symbols-outlined"
-                style={{ fontVariationSettings: `"FILL" 1` }}
-              >
-                auto_awesome
-              </span>
-              <span className="font-label-sm text-label-sm">Journey</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">add_circle</span>
-              <span className="font-label-sm text-label-sm">Log</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">insights</span>
-              <span className="font-label-sm text-label-sm">Insights</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">person</span>
-              <span className="font-label-sm text-label-sm">Profile</span>
-            </button>
-          </nav>
-        </footer>
+        <BottomNavBar />
       </main>
     </div>
   );
