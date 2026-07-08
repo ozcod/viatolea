@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#326a3d"/>
+      <stop offset="100%" stop-color="#6E8A6A"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <!-- Leaf mark -->
+    <path d="M16 56 C16 28 36 12 60 12 C56 36 40 56 16 56 Z M22 50 C32 46 42 36 50 24 C42 38 32 46 22 50 Z" opacity="0.95"/>
+    <!-- Wordmark -->
+    <text x="76" y="46"
+      font-family="Literata, Georgia, serif"
+      font-weight="700"
+      font-size="34"
+      letter-spacing="0.5"
+      fill="#326a3d">Viatolea</text>
+  </g>
+</svg>
