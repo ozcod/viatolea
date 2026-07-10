@@ -1,168 +1,178 @@
 "use client";
 
-/**
- * Viatolea — Welcome Screen
- * --------------------------------------------------------
- * A refined and professional take on the welcome/onboarding
- * screen. It focuses on a clean, serene, and inviting user
- * experience.
- */
-
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
+const MealIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-xl" style={{ filter: 'drop-shadow(0px 20px 30px rgba(50,106,61,0.25))' }}>
+    <defs>
+      <linearGradient id="mealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#b4f1b9" />
+        <stop offset="100%" stopColor="#326a3d" />
+      </linearGradient>
+    </defs>
+    <rect x="15" y="45" width="70" height="35" rx="17.5" fill="url(#mealGrad)" />
+    <circle cx="35" cy="35" r="14" fill="#ffe25d" />
+    <circle cx="65" cy="38" r="12" fill="#78CDFB" />
+    <circle cx="50" cy="25" r="16" fill="#b4f1b9" />
+  </svg>
+);
+
+const SymptomIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-xl" style={{ filter: 'drop-shadow(0px 20px 30px rgba(120,205,251,0.25))' }}>
+    <defs>
+      <linearGradient id="sympGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#78CDFB" />
+        <stop offset="100%" stopColor="#2b5233" />
+      </linearGradient>
+    </defs>
+    <path d="M50 85 C20 60 10 40 10 25 C10 10 30 5 50 20 C70 5 90 10 90 25 C90 40 80 60 50 85 Z" fill="url(#sympGrad)" />
+    <path d="M25 45 L40 45 L50 25 L60 65 L70 45 L80 45" fill="none" stroke="#ffe25d" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const InsightsIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-xl" style={{ filter: 'drop-shadow(0px 20px 30px rgba(255,226,93,0.3))' }}>
+    <defs>
+      <linearGradient id="insGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#ffe25d" />
+        <stop offset="100%" stopColor="#d97706" />
+      </linearGradient>
+    </defs>
+    <rect x="20" y="55" width="14" height="30" rx="4" fill="#b4f1b9" />
+    <rect x="43" y="40" width="14" height="45" rx="4" fill="#78CDFB" />
+    <rect x="66" y="20" width="14" height="65" rx="4" fill="url(#insGrad)" />
+    <circle cx="73" cy="20" r="10" fill="#ffe25d" />
+    <circle cx="27" cy="35" r="6" fill="#78CDFB" />
+  </svg>
+);
+
+const slides = [
+  {
+    eyebrow: "Meal Journal",
+    title: "Track every bite you love.",
+    body: "Log meals in seconds and build a personal library of what truly fuels you.",
+    Icon: MealIcon,
+    blobs: ["var(--color-primary)", "var(--color-water-accent)", "var(--color-tertiary-fixed)"]
+  },
+  {
+    eyebrow: "Symptom Log",
+    title: "Notice how you feel.",
+    body: "Record allergy reactions and symptoms alongside meals — clearly and privately.",
+    Icon: SymptomIcon,
+    blobs: ["var(--color-water-accent)", "var(--color-primary-fixed)", "var(--color-primary)"]
+  },
+  {
+    eyebrow: "Smart Insights",
+    title: "Uncover your triggers.",
+    body: "Spot patterns between foods and symptoms so you can eat with confidence.",
+    Icon: InsightsIcon,
+    blobs: ["var(--color-tertiary-fixed)", "var(--color-primary)", "var(--color-water-accent)"]
+  },
+];
+
 export default function WelcomeClient() {
+  const [currentSlide, setCurrentSlide] = useState(0);
   const router = useRouter();
-  const mascotRef = useRef<HTMLDivElement>(null);
 
-  // Subtle parallax on the mascot (desktop only for a refined feel)
-  useEffect(() => {
-    const node = mascotRef.current;
-    if (!node) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const onMove = (e: MouseEvent) => {
-      const x = (e.clientX - window.innerWidth / 2) * 0.01;
-      const y = (e.clientY - window.innerHeight / 2) * 0.01;
-      node.style.transform = `translate(${x}px, ${y}px)`;
-    };
-    document.addEventListener("mousemove", onMove);
-    return () => document.removeEventListener("mousemove", onMove);
-  }, []);
-
-  const handleStart = () => {
-    // Gentle haptic feedback on interaction
-    if (typeof navigator !== "undefined" && "vibrate" in navigator) {
-      try {
-        navigator.vibrate?.(10);
-      } catch {
-        /* no-op */
-      }
+  const handleNext = () => {
+    if (currentSlide < slides.length - 1) {
+      setCurrentSlide(currentSlide + 1);
+    } else {
+      router.push("/signin");
     }
-    router.push("/journey");
   };
 
+  const handleSkip = () => {
+    setCurrentSlide(slides.length - 1);
+  };
+
+  const slide = slides[currentSlide];
+
   return (
-    <div className="flex flex-col min-h-screen bg-background overflow-x-hidden">
-      {/* ---- Header (logo only) ---- */}
-      <header className="w-full py-4 px-6 flex justify-center items-center z-20 shrink-0">
-        <Image
-          src="/logo.png"
-          alt="Viatolea"
-          width={260}
-          height={100}
-          className="object-contain h-8 w-auto"
-        />
-      </header>
+    <div style={{ display: "flex", flexDirection: "column", width: "100%", minHeight: "100vh", backgroundColor: "var(--color-mint-surface)", overflow: "hidden", position: "relative" }}>
+      
+      {/* Background blobs */}
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0 }} aria-hidden="true">
+        <div style={{ position: "absolute", borderRadius: "9999px", filter: "blur(60px)", opacity: 0.28, animation: "pulse 4s ease-in-out infinite", top: "40px", left: "-24px", width: "160px", height: "160px", background: slide.blobs[0], transition: "background 0.5s ease" }} />
+        <div style={{ position: "absolute", borderRadius: "9999px", filter: "blur(60px)", opacity: 0.25, animation: "pulse 4s ease-in-out infinite 1s", bottom: "96px", right: "-32px", width: "224px", height: "224px", background: slide.blobs[1], transition: "background 0.5s ease" }} />
+        <div style={{ position: "absolute", borderRadius: "9999px", filter: "blur(60px)", opacity: 0.22, animation: "pulse 4s ease-in-out infinite 2s", top: "50%", left: "33%", width: "128px", height: "128px", background: slide.blobs[2], transition: "background 0.5s ease" }} />
+      </div>
 
-      {/* ---- Hero Section ---- */}
-      <main className="flex-grow flex flex-col relative justify-center">
-        <div className="w-full max-w-screen-lg mx-auto px-6 flex-grow flex flex-col justify-center items-center py-8">
-          {/* Atmospheric blobs for a soft, organic feel */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-water-accent/20 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none" />
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes pulse { 0%, 100% { opacity: 0.28; } 50% { opacity: 0.45; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      `}} />
 
-          {/* Mascot with a subtle entrance animation */}
-          <div className="relative mb-8 flex justify-center">
-            <div
-              ref={mascotRef}
-              className="
-                w-32 h-32 md:w-48 md:h-48
-                flex items-center justify-center relative
-                transition-transform duration-300 ease-out
-                animate-fade-in-up
-              "
-            >
-              <Image
-                src="/mascot.svg"
-                alt="Viatolea leaf mascot"
-                width={256}
-                height={256}
-                priority
-                className="w-full h-full object-contain"
+      {/* Main Wrapper matching the app's width layout */}
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, width: "100%", maxWidth: "440px", margin: "0 auto", padding: "24px", boxSizing: "border-box", position: "relative", zIndex: 1 }}>
+        
+        {/* Header */}
+        <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+          <img src="/logo.png" alt="Viatolea" style={{ height: "32px", width: "auto", objectFit: "contain" }} />
+          <button onClick={handleSkip} style={{ background: "none", border: 0, cursor: "pointer", fontWeight: 600, fontSize: "14px", color: "var(--color-on-surface-variant)", padding: "4px 8px", borderRadius: "8px" }}>
+            Skip
+          </button>
+        </header>
+
+        {/* Hero Section */}
+        <section style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", marginTop: "32px" }}>
+          
+          {/* Icon Container */}
+          <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", height: "180px", width: "180px", animation: "float 6s ease-in-out infinite" }}>
+            <slide.Icon />
+          </div>
+
+          <p style={{ marginTop: "40px", fontSize: "12px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--color-primary)", margin: "40px 0 0 0" }}>
+            {slide.eyebrow}
+          </p>
+          
+          <h1 style={{ margin: "12px 0 0", fontFamily: "var(--font-literata)", fontWeight: 700, fontSize: "34px", lineHeight: 1.1, maxWidth: "300px", color: "var(--color-primary)" }}>
+            {slide.title}
+          </h1>
+          
+          <p style={{ margin: "16px auto 0", fontSize: "16px", lineHeight: 1.55, color: "var(--color-on-surface-variant)", maxWidth: "300px" }}>
+            {slide.body}
+          </p>
+
+          {/* Dots Indicator */}
+          <div style={{ marginTop: "32px", display: "flex", alignItems: "center", gap: "8px" }}>
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                style={{ 
+                  height: "8px", borderRadius: "9999px", padding: 0, border: 0, cursor: "pointer", transition: "all 0.3s ease",
+                  width: idx === currentSlide ? "32px" : "8px",
+                  background: idx === currentSlide ? "var(--color-primary)" : "rgba(50,106,61,0.25)"
+                }}
+                aria-label={`Go to step ${idx + 1}`}
               />
-            </div>
+            ))}
           </div>
+        </section>
 
-          {/* Welcoming copy */}
-          <div className="text-center mx-auto z-10 animate-fade-in-up animation-delay-150">
-            <h1
-              className="
-                font-headline-lg-mobile text-headline-lg-mobile
-                md:font-headline-lg md:text-headline-lg
-                text-primary mb-4 text-center
-              "
-            >
-              Entdecke jetzt deine Unverträglichkeit!
-            </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed text-center mb-12">
-              Unverträglichkeiten erkennen und verstehen.
-            </p>
-          </div>
-
-          {/* Feature discovery cards with a clean, solid design */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mx-auto z-10 animate-fade-in-up animation-delay-300">
-            <div className="bg-surface-container-low card-border rounded-2xl p-6 flex flex-col items-center text-center organic-shadow">
-              <div className="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center mb-4">
-                <span
-                  className="material-symbols-outlined text-on-primary-container material-symbols-filled-w300 text-xl"
-                  aria-hidden="true"
-                >
-                  calendar_today
-                </span>
-              </div>
-              <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-                Dein Ernährungs­journal
-              </h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Zunächst dokumentierst du für zwei Wochen deine Mahlzeiten und
-                Beschwerden in deinem digitalen Ernährungsjournal.
-              </p>
-            </div>
-
-            <div className="bg-surface-container-low card-border rounded-2xl p-6 flex flex-col items-center text-center organic-shadow">
-              <div className="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center mb-4">
-                <span
-                  className="material-symbols-outlined text-on-secondary-container material-symbols-filled-w300 text-xl"
-                  aria-hidden="true"
-                >
-                  eco
-                </span>
-              </div>
-              <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-                Analyse deiner Unverträglichkeit
-              </h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Dein persönlicher Ernährungsberater analysiert zusammen mit
-                unseren smarten Algorithmen deine Eingaben und kann deine
-                Unverträglichkeit erkennen.
-              </p>
-            </div>
-          </div>
+        {/* CTA Wrapper */}
+        <div style={{ paddingBottom: "16px", marginTop: "32px", width: "100%", display: "flex", justifyContent: "center" }}>
+          <button
+            onClick={handleNext}
+            className="squishy-button"
+            style={{ 
+              width: "100%", border: 0, cursor: "pointer", background: "var(--color-primary)", color: "white", borderRadius: "16px", padding: "16px 24px",
+              fontFamily: "var(--font-literata)", fontWeight: 600, fontSize: "20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+              borderBottomColor: "#4a6548", borderBottomWidth: "3px", transition: "transform 0.15s ease"
+            }}
+          >
+            <span>{currentSlide === slides.length - 1 ? "Get Started" : "Continue"}</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform 0.2s ease" }}>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
         </div>
-      </main>
 
-      {/* ---- CTA Footer ---- */}
-      <footer className="w-full px-6 py-8 shrink-0 z-10">
-        <button
-          type="button"
-          onClick={handleStart}
-          className="
-            w-full mx-auto bg-primary py-4 px-8 rounded-xl
-            text-on-primary font-bold text-lg
-            flex items-center justify-center gap-2
-            transition-transform duration-200 ease-in-out
-            hover:scale-105 active:scale-100
-            organic-shadow
-          "
-        >
-          <span>Jetzt Starten</span>
-          <span className="material-symbols-outlined" aria-hidden="true">
-            arrow_forward
-          </span>
-        </button>
-      </footer>
+      </div>
     </div>
   );
 }

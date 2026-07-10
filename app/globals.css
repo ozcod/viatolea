@@ -359,3 +359,29 @@ body {
     transition: all 0.3s ease;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Range Slider Custom Styles                                          */
+/* ------------------------------------------------------------------ */
+input[type="range"].form-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].form-range-slider::-webkit-slider-runnable-track {
+  background: rgba(74, 101, 72, 0.15);
+  height: 12px;
+  border-radius: 999px;
+}
+input[type="range"].form-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  background-color: #326a3d;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

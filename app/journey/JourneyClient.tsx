@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import BottomNavBar from "../components/BottomNavBar";
+import TopAppBar from "../components/TopAppBar";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -70,7 +72,54 @@ const dayDetailsData: {
 
 export default function JourneyClient() {
   const [selectedDay, setSelectedDay] = useState(9); // Default to the active day
+  const [mealsPerDay, setMealsPerDay] = useState(4);
+  const [mealNames, setMealNames] = useState<{[key: number]: string}>({});
   const router = useRouter();
+
+  useEffect(() => {
+    const savedMeals = localStorage.getItem('mealsPerDay');
+    if (savedMeals) {
+      setMealsPerDay(parseInt(savedMeals, 10));
+    }
+
+    const savedNames = localStorage.getItem('customMealNames');
+    if (savedNames) {
+      setMealNames(JSON.parse(savedNames));
+    }
+    
+    // Auto-scroll to active day with a sleek delay
+    setTimeout(() => {
+      const activeBtn = document.getElementById("day-btn-9");
+      const container = document.getElementById("activity-scroll");
+      if (activeBtn && container) {
+        const scrollLeft = activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
+        container.scrollTo({ left: scrollLeft, behavior: "smooth" });
+      }
+    }, 400);
+  }, []);
+
+  const scrollActivity = (direction: 'left' | 'right') => {
+    const container = document.getElementById("activity-scroll");
+    if (container) {
+      const scrollAmount = container.clientWidth * 0.8;
+      container.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: "smooth" });
+    }
+  };
+
+  const handleMealsChange = (newVal: number) => {
+    setMealsPerDay(newVal);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('mealsPerDay', newVal.toString());
+    }
+  };
+
+  const handleMealNameChange = (index: number, newName: string) => {
+    const updated = { ...mealNames, [index]: newName };
+    setMealNames(updated);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('customMealNames', JSON.stringify(updated));
+    }
+  };
 
   // Calculate streak number
   const calculateStreak = () => {
@@ -98,50 +147,30 @@ export default function JourneyClient() {
     }
   };
 
-  const detail = dayDetailsData[selectedDay];
+  let detail = dayDetailsData[selectedDay];
+  let dynamicItems = detail?.items || [];
+  
+  if (detail) {
+    if (mealsPerDay < dynamicItems.length) {
+      dynamicItems = dynamicItems.slice(0, mealsPerDay);
+    } else if (mealsPerDay > dynamicItems.length) {
+      dynamicItems = [...dynamicItems];
+      for (let i = dynamicItems.length; i < mealsPerDay; i++) {
+        const defaultName = ["Breakfast", "Lunch", "Dinner", "Snack", "Meal 5", "Meal 6"][i] || `Meal ${i + 1}`;
+        dynamicItems.push({ icon: "restaurant", name: defaultName, status: "Pending" });
+      }
+    }
+    // We clone detail to not mutate the original data
+    detail = { ...detail, items: dynamicItems };
+  }
 
   return (
     <div className="bg-mint-surface text-on-surface font-body-md min-h-screen pb-24">
-      {/* TopAppBar */}
-      <header className="bg-mint-surface dark:bg-background w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile py-md">
-        <div className="flex-1">
-          <button
-            onClick={() => router.push("/")}
-            className="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low transition-colors"
-            aria-label="Go to Home"
-          >
-            <span className="material-symbols-outlined text-on-surface text-2xl">
-              home
-            </span>
-          </button>
-        </div>
-        <div className="flex-1 flex justify-center">
-          <Image
-            alt="Viatolea Logo"
-            className="h-8 object-contain"
-            src="/logo.png"
-            width={140}
-            height={32}
-          />
-        </div>
-        <div className="flex-1 flex justify-end">
-          <div className="flex items-center gap-xs bg-tertiary-fixed/20 px-sm py-1 rounded-full border border-tertiary/20">
-            <span
-              className="material-symbols-outlined text-tertiary text-[20px]"
-              style={{ fontVariationSettings: `"FILL" 1` }}
-            >
-              local_fire_department
-            </span>
-            <span className="font-label-lg text-on-tertiary-fixed-variant">
-              {streak}
-            </span>
-          </div>
-        </div>
-      </header>
+      <TopAppBar />
 
       <main className="px-margin-mobile pt-md">
         {/* Summary Section */}
-        <section className="bg-surface-container-lowest rounded-xl p-lg mb-xl shadow-sm border border-outline-variant/10">
+        <section className="bg-surface-container-lowest rounded-[20px] p-lg mb-2xl shadow-sm border border-outline-variant/10">
           <div className="flex justify-between items-end mb-md">
             <div>
               <p className="font-label-lg text-label-lg text-on-surface-variant mb-base">
@@ -161,63 +190,54 @@ export default function JourneyClient() {
             <div
               className="h-full bg-gradient-to-r from-primary to-water-accent rounded-full"
               style={{ width: "64.2%" }}
-            ></div>
+            />
           </div>
-          <div className="flex items-center gap-md bg-primary-fixed/20 p-sm rounded-lg">
-            <span className="material-symbols-outlined text-primary">
-              celebration
-            </span>
-            <p className="font-body-sm text-body-sm text-on-primary-fixed-variant">
-              You&apos;re on a <b>8 day</b> streak!{" "}
-            </p>
+          <div className="flex items-center gap-md bg-primary-fixed/20 p-sm rounded-lg w-fit">
+            <span className="material-symbols-outlined text-primary text-[20px]">celebration</span>
+            <p className="font-body-md text-body-md text-on-primary-fixed-variant"><b>8 day</b> streak!</p>
           </div>
         </section>
 
         {/* 14-Day Calendar Grid */}
         <section className="mb-2xl">
-          <h3 className="font-headline-sm text-headline-sm mb-lg text-on-surface">
-            Activity Log
-          </h3>
-          <div className="grid grid-cols-4 gap-gutter">
+          <div className="flex justify-between items-center mb-md">
+            <h3 className="font-headline-sm text-headline-sm text-on-surface">
+              Activity Log
+            </h3>
+            <div className="flex gap-2">
+              <button onClick={() => scrollActivity('left')} className="w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors active:scale-95 shadow-sm">
+                <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+              </button>
+              <button onClick={() => scrollActivity('right')} className="w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors active:scale-95 shadow-sm">
+                <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <div 
+            id="activity-scroll"
+            className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 w-full"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
             {journeyDays.map((day) => {
-              let classes = "leaf-grid-item bounce-effect ";
-              let icon = "";
-              let content = (
-                <span className="font-label-lg text-label-lg">{day.d}</span>
-              );
+              let classes = "flex-shrink-0 snap-center flex flex-col items-center justify-center w-[calc(100%/5-0.75rem)] aspect-[3/4] rounded-[16px] transition-all bounce-effect ";
+              let icon: React.ReactNode = null;
+              let content = <span className="font-headline-sm text-headline-sm">{day.d}</span>;
 
               if (day.s === "completed") {
-                classes +=
-                  "bg-primary-container text-on-primary-container shadow-sm";
-                icon = (
-                  <span
-                    className="material-symbols-outlined text-[18px] mt-1"
-                    style={{ fontVariationSettings: `'FILL' 1` }}
-                  >
-                    eco
-                  </span>
-                );
+                classes += "bg-primary-container text-on-primary-container shadow-sm";
+                icon = <span className="material-symbols-outlined text-[20px] mt-1" style={{ fontVariationSettings: `'FILL' 1` }}>eco</span>;
               } else if (day.s === "active") {
-                classes +=
-                  "bg-surface-container-lowest border-2 border-primary text-primary pulse-active";
-                icon = (
-                  <span className="material-symbols-outlined text-[18px] mt-1">
-                    radio_button_checked
-                  </span>
-                );
+                classes += "bg-surface-container-lowest border-[3px] border-primary text-primary";
+                icon = <span className="material-symbols-outlined text-[20px] mt-1">radio_button_checked</span>;
               } else {
-                classes +=
-                  "bg-surface-container-low text-outline-variant border border-outline-variant/20 opacity-60";
-                icon = (
-                  <span className="material-symbols-outlined text-[18px] mt-1">
-                    lock
-                  </span>
-                );
+                classes += "bg-surface-container-low text-outline-variant border border-outline-variant/20 opacity-60";
+                icon = <span className="material-symbols-outlined text-[20px] mt-1">lock</span>;
               }
 
               return (
                 <button
                   key={day.d}
+                  id={`day-btn-${day.d}`}
                   onClick={() => handleDayClick(day.d)}
                   className={classes}
                 >
@@ -247,13 +267,28 @@ export default function JourneyClient() {
                     ? `Day ${selectedDay} Locked`
                     : `Day ${selectedDay} Summary`}
                 </h4>
-                <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  {selectedDay > 9
-                    ? "Check back later!"
-                    : selectedDay === 9
-                      ? "Current progress"
-                      : "Review your activities"}
-                </p>
+                
+                {selectedDay === 9 ? (
+                  <div className="flex items-center gap-2 mt-1">
+                    <button 
+                      onClick={() => handleMealsChange(Math.max(1, mealsPerDay - 1))}
+                      className="w-6 h-6 rounded-full border border-secondary/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    >
+                      <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>remove</span>
+                    </button>
+                    <span className="font-bold text-[12px]">{mealsPerDay} meals</span>
+                    <button 
+                      onClick={() => handleMealsChange(Math.min(6, mealsPerDay + 1))}
+                      className="w-6 h-6 rounded-full border border-secondary/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    >
+                      <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>add</span>
+                    </button>
+                  </div>
+                ) : (
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">
+                    {selectedDay > 9 ? "Check back later!" : "Review your activities"}
+                  </p>
+                )}
               </div>
             </div>
             {detail && (
@@ -266,24 +301,35 @@ export default function JourneyClient() {
             {detail?.items.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-md bg-mint-surface rounded-lg border border-primary/5"
+                className="flex items-center justify-between p-md bg-mint-surface rounded-lg border border-primary/5 transition-transform"
               >
-                <div className="flex items-center gap-md">
+                <div className="flex items-center gap-md flex-1">
                   <span
-                    className="material-symbols-outlined text-primary"
+                    onClick={() => router.push("/log/meal")}
+                    className="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform"
                     style={{ fontVariationSettings: `'FILL' 1` }}
                   >
                     {item.icon}
                   </span>
-                  <span className="font-body-md text-body-md">{item.name}</span>
+                  <input
+                    type="text"
+                    value={mealNames[index] !== undefined ? mealNames[index] : item.name}
+                    onChange={(e) => handleMealNameChange(index, e.target.value)}
+                    className="font-body-md text-body-md bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-primary/20 rounded px-1 w-[80%]"
+                  />
                 </div>
-                <span className="font-label-lg text-label-lg text-primary">
+                <span 
+                  onClick={() => router.push("/log/meal")}
+                  className="font-label-lg text-label-lg text-primary cursor-pointer hover:underline"
+                >
                   {item.status}
                 </span>
               </div>
             ))}
           </div>
-          <button className="w-full mt-lg py-md bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl squishy-button transition-all shadow-md flex justify-center items-center gap-sm">
+          <button 
+            onClick={() => router.push('/insights')}
+            className="w-full mt-lg py-md bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl squishy-button transition-all shadow-md flex justify-center items-center gap-sm">
             View Full Log{" "}
             <span className="material-symbols-outlined text-md">
               arrow_forward
@@ -291,55 +337,7 @@ export default function JourneyClient() {
           </button>
         </section>
 
-        {/* Fun Reward Milestone */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-tertiary-fixed to-primary-container/20 rounded-2xl p-lg border border-tertiary/20 flex items-center gap-lg">
-          <div className="z-10 flex-1">
-            <h4 className="font-headline-sm text-headline-sm text-on-tertiary-fixed mb-xs">
-              Growth Milestone
-            </h4>
-            <p className="font-body-sm text-body-sm text-on-tertiary-fixed-variant">
-              Complete 14 days to unlock your "Rooted" badge and get
-              personalized dietary insights.
-            </p>
-          </div>
-          <Image
-            alt="Reward"
-            className="w-24 h-24 object-contain z-10"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZpw3pNavUlFT2bq7NwhE5lUVCXfOWoWnT6ZYj4D_NSlpdpDCNJKl6s7uJCCSPF8-zD4PeKP12E8R7n56u-V13PbpROeaHhmquy52w4NqRaUfWsG1xbY7aVTrhuFzAJhFAqosPmB0ZgZn4K3kuFzAJhFAqosPmB0ZgZn4K3duFlIq72-6hMLLJSdpu0T2IwWmWmndrmKtg4bbN_H5cUEycxeeZ5V44ABTQ2pXCY8Os3cicrsUYwsqFzx5cJbzGR97Ea_rSpRr4uiFqL_8J6wwFokdIXZr9vo9MwChA"
-            width={96}
-            height={96}
-          />
-          <div className="absolute -right-4 -bottom-4 opacity-10">
-            <span className="material-symbols-outlined text-[120px]">eco</span>
-          </div>
-        </div>
-
-        {/* BottomNavBar */}
-        <footer className="fixed bottom-0 left-0 right-0 z-50 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-lg rounded-t-xl">
-          <nav className="max-w-md mx-auto px-margin-mobile py-4 flex justify-around items-center">
-            <button className="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed-variant rounded-full px-4 py-1 bounce-effect scale-110">
-              <span
-                className="material-symbols-outlined"
-                style={{ fontVariationSettings: `"FILL" 1` }}
-              >
-                auto_awesome
-              </span>
-              <span className="font-label-sm text-label-sm">Journey</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">add_circle</span>
-              <span className="font-label-sm text-label-sm">Log</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">insights</span>
-              <span className="font-label-sm text-label-sm">Insights</span>
-            </button>
-            <button className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">person</span>
-              <span className="font-label-sm text-label-sm">Profile</span>
-            </button>
-          </nav>
-        </footer>
+        <BottomNavBar />
       </main>
     </div>
   );
