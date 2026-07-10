@@ -83,32 +83,56 @@ const RecentInsightCard = () => (
   </section>
 );
 
+
+const MealSymptomLogCard = () => (
+  <section className="rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-lg shadow-[0_4px_12px_rgba(75,32,44,0.04)] mb-lg">
+    <header className="mb-md flex items-end justify-between">
+      <div>
+        <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-primary">
+          Correlations
+        </h2>
+        <p className="font-body-sm text-body-sm text-on-surface-variant">
+          Meals and Symptoms Log
+        </p>
+      </div>
+    </header>
+    <div className="space-y-sm">
+      {[
+        { time: "Today, 1:30 PM", meal: "Grilled Salmon Bowl", symptoms: [] },
+        { time: "Yesterday, 7:00 PM", meal: "Spaghetti Bolognese", symptoms: ["Bloating", "Nausea"] },
+        { time: "Yesterday, 12:30 PM", meal: "Caesar Salad", symptoms: ["Heartburn"] },
+      ].map((log, index) => (
+        <div key={index} className="flex flex-col gap-2 p-3 bg-mint-surface rounded-lg border border-primary/5">
+          <div className="flex justify-between items-center">
+            <span className="font-bold text-on-surface text-[14px]">{log.meal}</span>
+            <span className="text-on-surface-variant text-[12px]">{log.time}</span>
+          </div>
+          {log.symptoms.length > 0 ? (
+            <div className="flex gap-2 flex-wrap mt-1">
+              {log.symptoms.map(s => (
+                <span key={s} className="bg-error-container text-error px-2 py-0.5 rounded-md text-[11px] font-bold">
+                  {s}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <span className="text-primary text-[12px] font-bold mt-1">No symptoms reported ✨</span>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
 export default function InsightsClient() {
   return (
     <div className="min-h-screen bg-mint-surface pb-32 font-body-md text-on-surface">
-      <TopAppBar streak={7} />
+      <TopAppBar />
 
       <main className="space-y-lg px-margin-mobile pt-sm">
+        <MealSymptomLogCard />
         <DailyNutritionCard />
         <IntoleranceTrendsChart />
-        <RecentInsightCard />
-
-        {/* Aesthetic Highlight */}
-        <section className="pb-xl pt-sm">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
-            <Image
-              alt="Healthy salad"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiglSecayODj1SMavSUsfJ2AZVGN4m9C4L539PKduWA7WKRi6y3AcAIbFNwup6oJaG9TL9fuo269o279C20FaCo5rCqX462DYuwH5elWFQEwupjT0lCJtKGPay9pmvWetvT66zoPxc2KEHjo_ItvQ1nObj9zp1HT6JopBR96lSlJirUkB_18k7ZtQGKcqPPMDd0fG5laguuZEFPr4NN8SSSjQFIyNqWgvsAgbJ0HK_asSDTpg2Sw8vhOlF6VkBCtSyjykKY1j1T9g"
-              fill
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-lg">
-              <p className="font-headline-sm text-headline-sm italic text-white">
-                high fiber food diet
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
       <BottomNavBar />

@@ -1,26 +1,123 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-interface TopAppBarProps {
-  streak: number;
-}
+const calculateStreak = () => {
+  const journeyDays = [
+    { d: 1, s: "completed" },
+    { d: 2, s: "completed" },
+    { d: 3, s: "completed" },
+    { d: 4, s: "completed" },
+    { d: 5, s: "completed" },
+    { d: 6, s: "completed" },
+    { d: 7, s: "completed" },
+    { d: 8, s: "completed" },
+    { d: 9, s: "active" },
+  ];
+  let currentStreak = 0;
+  for (let i = 0; i < journeyDays.length; i++) {
+    if (journeyDays[i].s === "completed") {
+      currentStreak++;
+    } else {
+      break;
+    }
+  }
+  return currentStreak;
+};
 
-export default function TopAppBar({ streak }: TopAppBarProps) {
+export default function TopAppBar() {
+  const streak = calculateStreak();
   const router = useRouter();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [initials, setInitials] = useState("JD");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const name = localStorage.getItem("demoName") || "Jane Doe";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        setInitials((parts[0][0] + parts[parts.length - 1][0]).toUpperCase());
+      } else if (parts[0].length >= 1) {
+        setInitials(parts[0].substring(0, 2).toUpperCase());
+      }
+    }
+  }, []);
 
   return (
-    <header className="bg-mint-surface dark:bg-background w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile py-md">
+    <>
+      {/* Drawer Overlay & Constrained Wrapper */}
+      <div className={`fixed inset-0 z-[60] flex justify-center pointer-events-none ${isMenuOpen ? "" : "delay-300"}`}>
+        <div className="w-full max-w-[440px] relative h-full overflow-hidden">
+          
+          {/* Dark Overlay */}
+          <div 
+            className={`absolute inset-0 bg-black/20 transition-opacity duration-300 ${isMenuOpen ? "opacity-100 pointer-events-auto cursor-pointer" : "opacity-0 pointer-events-none"}`}
+            onClick={() => setIsMenuOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Side Drawer */}
+          <div 
+            className={`absolute top-0 left-0 bottom-0 w-[280px] bg-white z-[70] shadow-2xl transition-transform duration-300 ease-in-out flex flex-col pointer-events-auto ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+          >
+            <div className="p-6 bg-mint-surface border-b border-secondary/10 flex items-center justify-between">
+              <Image src="/logo.png" alt="Viatolea" width={120} height={28} className="object-contain h-7 w-auto" />
+              <button onClick={() => setIsMenuOpen(false)} className="p-2 -mr-2 text-on-surface-variant hover:text-primary transition-colors">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            
+            <nav className="flex-1 overflow-y-auto py-4 flex flex-col gap-2 px-4">
+              <button 
+                onClick={() => { setIsMenuOpen(false); router.push("/profile"); }}
+                className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-lowest text-on-surface transition-colors w-full text-left"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container/40 text-primary">
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: `"FILL" 1` }}>person</span>
+                </div>
+                <span className="font-bold text-[16px]">My Profile</span>
+              </button>
+              <button 
+                onClick={() => { setIsMenuOpen(false); router.push("/settings"); }}
+                className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-lowest text-on-surface transition-colors w-full text-left"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-water-accent/20 text-[#0284c7]">
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: `"FILL" 1` }}>settings</span>
+                </div>
+                <span className="font-bold text-[16px]">Settings</span>
+              </button>
+              
+              <button className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-lowest text-on-surface transition-colors w-full text-left">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-tertiary-container/30 text-tertiary">
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: `"FILL" 1` }}>help</span>
+                </div>
+                <span className="font-bold text-[16px]">Help & Support</span>
+              </button>
+            </nav>
+            
+            <div className="p-6 border-t border-secondary/10">
+              <button 
+                onClick={() => { setIsMenuOpen(false); router.push("/signin"); }}
+                className="flex items-center gap-4 p-4 rounded-xl hover:bg-error-container/20 text-[#b91c1c] w-full text-left transition-colors"
+              >
+                <span className="material-symbols-outlined" style={{ fontVariationSettings: `"FILL" 1` }}>logout</span>
+                <span className="font-bold text-[16px]">Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <header className="bg-mint-surface dark:bg-background w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile py-md">
       <div className="flex-1">
         <button
-          onClick={() => router.push("/")}
-          className="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low transition-colors"
-          aria-label="Go to Home"
+          onClick={() => setIsMenuOpen(true)}
+          className="flex items-center justify-center h-10 w-10 rounded-full bg-white text-primary font-bold text-[14px] shadow-sm hover:scale-105 transition-transform border border-secondary/20"
+          aria-label="Open Menu"
         >
-          <span className="material-symbols-outlined text-on-surface text-2xl">
-            home
-          </span>
+          {initials}
         </button>
       </div>
       <div className="flex-1 flex justify-center">
@@ -46,5 +143,6 @@ export default function TopAppBar({ streak }: TopAppBarProps) {
         </div>
       </div>
     </header>
+    </>
   );
 }

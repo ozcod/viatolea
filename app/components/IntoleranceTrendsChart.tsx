@@ -13,21 +13,16 @@ import {
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
+const symptomsArray = [null, null, "Bloating", null, null, "Headache", null] as (string | null)[];
+
 const data = {
   labels: ["M", "T", "W", "T", "F", "S", "S"],
   datasets: [
     {
       label: "Symptom Severity",
       data: [1, 2, 4.5, 1.5, 2.5, 4, 2.25],
-      // Mocking symptom peaks
-      symptoms: [null, null, "Bloating", null, null, "Headache", null] as (
-        | string
-        | null
-      )[],
       backgroundColor: (context: ScriptableContext<"bar">) => {
-        const symptom = (context.dataset.symptoms as (string | null)[])?.[
-          context.dataIndex
-        ];
+        const symptom = symptomsArray[context.dataIndex];
         return symptom
           ? "#8ac590" /* primary-container */
           : "#c9e8c3"; /* secondary-container */
@@ -64,7 +59,6 @@ const options: ChartOptions<"bar"> = {
       max: 5,
       grid: {
         color: "rgba(113, 121, 111, 0.1)", // outline-variant with opacity
-        drawBorder: false,
       },
       ticks: {
         stepSize: 1,
