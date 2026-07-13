@@ -141,16 +141,16 @@
   --radius-full: 9999px;
 
   /* ----- Typography (Material 3 type scale) ------------------------- */
-  --font-display-lg: "Literata", ui-serif, Georgia, serif;
-  --font-headline-lg: "Literata", ui-serif, Georgia, serif;
-  --font-headline-md: "Literata", ui-serif, Georgia, serif;
-  --font-headline-sm: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-headline-lg-mobile: "Literata", ui-serif, Georgia, serif;
-  --font-body-lg: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body-md: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body-sm: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-label-lg: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-label-sm: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display-lg: var(--font-literata), ui-serif, Georgia, serif;
+  --font-headline-lg: var(--font-literata), ui-serif, Georgia, serif;
+  --font-headline-md: var(--font-literata), ui-serif, Georgia, serif;
+  --font-headline-sm: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-headline-lg-mobile: var(--font-literata), ui-serif, Georgia, serif;
+  --font-body-lg: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body-md: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body-sm: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-label-lg: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-label-sm: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   /* ----- Typography sizes + line heights ---------------------------- */
   --text-display-lg: 40px;
@@ -205,7 +205,7 @@ html, body {
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

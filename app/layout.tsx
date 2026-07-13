@@ -32,6 +32,8 @@ export const viewport = {
   themeColor: "#8AC590",
 };
 
+import DemoControls from "./components/DemoControls";
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -49,7 +51,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-body-md bg-mint-surface text-on-surface">
-        <div className="app-shell">{children}</div>
+        <div className="app-shell">
+          {children}
+          <DemoControls />
+        </div>
       </body>
     </html>
   );

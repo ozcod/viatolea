@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/", icon: "home", label: "Home" },
-  { href: "/journey", icon: "calendar_today", label: "Journey" },
+  { href: "/journey", icon: "calendar_today", label: "Journal" },
   { href: "/log", icon: "add", label: "Add" },
-  { href: "/insights", icon: "insights", label: "Insights" },
-  { href: "/profile", icon: "person", label: "Profile" },
+  { href: "/analyse", icon: "insights", label: "Analyse" },
+  { href: "/wissenpfad", icon: "menu_book", label: "Wissenpfad" },
 ];
 
 const NavItem = ({

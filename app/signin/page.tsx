@@ -14,8 +14,7 @@ export default function SignInPage() {
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Proceed to journey/onboarding directly for the prototype
-    router.push("/welcome");
+    router.push("/");
   };
 
   return (

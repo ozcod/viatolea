@@ -4,31 +4,11 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-const calculateStreak = () => {
-  const journeyDays = [
-    { d: 1, s: "completed" },
-    { d: 2, s: "completed" },
-    { d: 3, s: "completed" },
-    { d: 4, s: "completed" },
-    { d: 5, s: "completed" },
-    { d: 6, s: "completed" },
-    { d: 7, s: "completed" },
-    { d: 8, s: "completed" },
-    { d: 9, s: "active" },
-  ];
-  let currentStreak = 0;
-  for (let i = 0; i < journeyDays.length; i++) {
-    if (journeyDays[i].s === "completed") {
-      currentStreak++;
-    } else {
-      break;
-    }
-  }
-  return currentStreak;
-};
+import { useAppStore } from "../hooks/useAppStore";
 
 export default function TopAppBar() {
-  const streak = calculateStreak();
+  const { state } = useAppStore();
+  const streak = state.streakCount;
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [initials, setInitials] = useState("JD");
@@ -60,7 +40,7 @@ export default function TopAppBar() {
 
           {/* Side Drawer */}
           <div 
-            className={`absolute top-0 left-0 bottom-0 w-[280px] bg-white z-[70] shadow-2xl transition-transform duration-300 ease-in-out flex flex-col pointer-events-auto ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+            className={`absolute top-0 left-0 bottom-0 w-[280px] bg-white z-[70] transition-all duration-300 ease-in-out flex flex-col pointer-events-auto ${isMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-[110%] shadow-none"}`}
           >
             <div className="p-6 bg-mint-surface border-b border-secondary/10 flex items-center justify-between">
               <Image src="/logo.png" alt="Viatolea" width={120} height={28} className="object-contain h-7 w-auto" />
@@ -130,14 +110,18 @@ export default function TopAppBar() {
         />
       </div>
       <div className="flex-1 flex justify-end">
-        <div className="flex items-center gap-xs bg-tertiary-fixed/20 px-sm py-1 rounded-full border border-tertiary/20">
+        <div className={`flex items-center gap-xs px-sm py-1 rounded-full border transition-colors ${
+          streak > 0
+            ? "bg-gradient-to-r from-orange-500 to-amber-500 border-orange-400 shadow-sm text-white"
+            : "bg-tertiary-fixed/20 border-tertiary/20"
+        }`}>
           <span
-            className="material-symbols-outlined text-tertiary text-[20px]"
+            className={`material-symbols-outlined text-[20px] ${streak > 0 ? "text-white" : "text-tertiary"}`}
             style={{ fontVariationSettings: `"FILL" 1` }}
           >
             local_fire_department
           </span>
-          <span className="font-label-lg text-on-tertiary-fixed-variant">
+          <span className={`font-label-lg ${streak > 0 ? "text-white font-extrabold tracking-wide" : "text-on-tertiary-fixed-variant"}`}>
             {streak}
           </span>
         </div>
