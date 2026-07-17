@@ -14,8 +14,7 @@ export default function SignInPage() {
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Proceed to journey/onboarding directly for the prototype
-    router.push("/welcome");
+    router.push("/");
   };
 
   return (
@@ -33,7 +32,7 @@ export default function SignInPage() {
             onClick={() => setShowDemoModal(true)}
             style={{ color: "var(--color-primary)", fontWeight: "bold", fontSize: "14px", background: "none", border: "none", cursor: "pointer", padding: "4px 8px" }}
           >
-            Use app demo &rarr;
+            App-Demo nutzen &rarr;
           </button>
         </div>
 
@@ -41,10 +40,10 @@ export default function SignInPage() {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "40px", marginBottom: "40px", width: "100%" }}>
           <img src="/logo.png" alt="Viatolea" style={{ height: "40px", width: "auto", objectFit: "contain", marginBottom: "24px" }} />
           <h1 style={{ fontFamily: "var(--font-literata)", fontSize: "32px", fontWeight: "bold", color: "var(--color-primary)", textAlign: "center", margin: "0 0 8px 0" }}>
-            Welcome back
+            Willkommen zurück
           </h1>
           <p style={{ color: "var(--color-on-surface-variant)", fontSize: "16px", textAlign: "center", margin: 0 }}>
-            Sign in to continue your journey.
+            Melde dich an, um deine Reise fortzusetzen.
           </p>
         </div>
 
@@ -58,7 +57,7 @@ export default function SignInPage() {
           {/* Email Input */}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", boxSizing: "border-box" }}>
             <label style={{ fontSize: "14px", fontWeight: "bold", color: "var(--color-on-surface)", paddingLeft: "4px" }}>
-              Email address
+              E-Mail-Adresse
             </label>
             <div style={{ position: "relative", width: "100%" }}>
               <span className="material-symbols-outlined text-on-surface-variant" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "20px" }}>mail</span>
@@ -78,10 +77,10 @@ export default function SignInPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "4px", paddingRight: "4px" }}>
               <label style={{ fontSize: "14px", fontWeight: "bold", color: "var(--color-on-surface)" }}>
-                Password
+                Passwort
               </label>
               <Link href="#" style={{ fontSize: "14px", color: "var(--color-primary)", fontWeight: "bold", textDecoration: "none" }}>
-                Forgot?
+                Vergessen?
               </Link>
             </div>
             <div style={{ position: "relative", width: "100%" }}>
@@ -99,13 +98,12 @@ export default function SignInPage() {
           </div>
 
           {/* Submit Button */}
-          <div style={{ width: "100%", marginTop: "8px", boxSizing: "border-box" }}>
+          <div className="w-full mt-2">
             <button
               type="submit"
-              className="bg-primary text-white squishy-button shadow-md transition-all"
-              style={{ width: "100%", padding: "16px", borderRadius: "16px", display: "flex", justifyContent: "center", alignItems: "center", fontSize: "18px", fontWeight: "bold", borderBottomColor: "#4a6548", borderBottomWidth: "3px", boxSizing: "border-box", border: "none" }}
+              className="btn-primary"
             >
-              Sign In
+              Anmelden
             </button>
           </div>
           
@@ -113,9 +111,9 @@ export default function SignInPage() {
 
         {/* Footer Links */}
         <div style={{ marginTop: "32px", display: "flex", justifyContent: "center", width: "100%", gap: "8px" }}>
-          <span style={{ color: "var(--color-on-surface-variant)", fontSize: "15px" }}>Don't have an account?</span>
+          <span style={{ color: "var(--color-on-surface-variant)", fontSize: "15px" }}>Noch kein Konto?</span>
           <Link href="/signup" style={{ color: "var(--color-primary)", fontWeight: "bold", fontSize: "15px", textDecoration: "none" }}>
-            Sign up
+            Registrieren
           </Link>
         </div>
       </main>
@@ -124,11 +122,11 @@ export default function SignInPage() {
       {showDemoModal && (
         <div style={{ position: "fixed", inset: 0, zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.4)", padding: "20px" }}>
           <div className="bg-white rounded-2xl shadow-2xl animate-in zoom-in-95" style={{ width: "100%", maxWidth: "320px", padding: "24px", display: "flex", flexDirection: "column", gap: "16px", boxSizing: "border-box" }}>
-            <h3 style={{ fontSize: "20px", fontWeight: "bold", color: "var(--color-primary)", margin: 0 }}>Start Demo</h3>
-            <p style={{ fontSize: "14px", color: "var(--color-on-surface-variant)", margin: 0 }}>Please enter your name to personalize your demo experience.</p>
+            <h3 style={{ fontSize: "20px", fontWeight: "bold", color: "var(--color-primary)", margin: 0 }}>Demo starten</h3>
+            <p style={{ fontSize: "14px", color: "var(--color-on-surface-variant)", margin: 0 }}>Bitte gib deinen Namen ein, um deine Demo zu personalisieren.</p>
             <input 
               type="text" 
-              placeholder="Your Name" 
+              placeholder="Dein Name" 
               value={demoName} 
               onChange={(e) => setDemoName(e.target.value)}
               className="bg-surface-container-low border border-outline-variant text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
@@ -137,9 +135,9 @@ export default function SignInPage() {
             <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
               <button 
                 onClick={() => setShowDemoModal(false)}
-                style={{ flex: 1, padding: "12px", borderRadius: "12px", background: "var(--color-surface-container-high)", color: "var(--color-on-surface)", fontWeight: "bold", border: "none" }}
+                className="btn-secondary"
               >
-                Cancel
+                Abbrechen
               </button>
               <button 
                 onClick={() => {
@@ -147,11 +145,10 @@ export default function SignInPage() {
                     if (typeof window !== "undefined") {
                       localStorage.setItem('demoName', demoName);
                     }
-                    router.push("/journey");
+                    router.push("/");
                   }
                 }}
-                className="bg-primary text-white"
-                style={{ flex: 1, padding: "12px", borderRadius: "12px", fontWeight: "bold", border: "none" }}
+                className="btn-primary"
               >
                 Start
               </button>

@@ -93,7 +93,7 @@ const CongratsClient = ({
             className="w-full py-md bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl squishy-button border-secondary transition-all shadow-md mt-md flex justify-center items-center"
             href="#"
           >
-            Continue Journey{" "}
+            Weiter zum Journal{" "}
             <span
               className="material-symbols-outlined ml-xs"
               data-icon="arrow_forward"
@@ -113,7 +113,7 @@ const CongratsClient = ({
           <span className="material-symbols-outlined" data-icon="auto_awesome">
             auto_awesome
           </span>
-          <span className="font-label-sm text-label-sm">Journey</span>
+          <span className="font-label-sm text-label-sm">Journal</span>
         </Link>
         {/* Log Tab (ACTIVE) */}
         <Link

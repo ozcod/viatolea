@@ -20,9 +20,15 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Viatolea — Your Path to Dietary Wellness",
+  title: {
+    template: "%s | viatolea",
+    default: "viatolea",
+  },
+  icons: {
+    icon: '/icon.png',
+  },
   description:
-    "Track meals, log symptoms, and discover what fuels your body best with Viatolea — a 14-day journey to a healthier lifestyle.",
+    "Track meals, log symptoms, and discover what fuels your body best with viatolea — a 14-day journey to a healthier lifestyle.",
 };
 
 export const viewport = {
@@ -31,6 +37,8 @@ export const viewport = {
   maximumScale: 1,
   themeColor: "#8AC590",
 };
+
+import DemoControls from "./components/DemoControls";
 
 export default function RootLayout({
   children,
@@ -49,7 +57,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-body-md bg-mint-surface text-on-surface">
-        <div className="app-shell">{children}</div>
+        <div className="app-shell">
+          {children}
+          <DemoControls />
+        </div>
       </body>
     </html>
   );
