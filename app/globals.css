@@ -282,7 +282,12 @@ body {
     line-height: 1;
     letter-spacing: normal;
     text-transform: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1em;
+    max-height: 1em;
+    overflow: hidden;
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;
@@ -357,6 +362,25 @@ body {
     justify-content: center;
     border-radius: 1.5rem;
     transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    @apply w-full py-4 px-6 rounded-[16px] font-bold text-[16px] text-white shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border-none;
+    background-color: #8AC590;
+  }
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed bg-surface-container-high text-outline hover:translate-y-0 active:scale-100 shadow-none pointer-events-none;
+  }
+  
+  .btn-secondary {
+    @apply w-full py-4 px-6 rounded-[16px] font-bold text-[16px] text-[#1D262B] bg-[#F1F8F2] shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#8AC590]/20;
+  }
+  .btn-secondary:disabled {
+    @apply opacity-60 cursor-not-allowed bg-surface-container-low text-outline-variant hover:translate-y-0 active:scale-100 shadow-none pointer-events-none;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-full text-[#1D262B]/60 hover:text-[#1D262B] hover:bg-[#8AC590]/20 transition-colors flex items-center justify-center cursor-pointer border-none;
   }
 }
 

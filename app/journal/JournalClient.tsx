@@ -10,7 +10,7 @@ import { useAppStore } from "../hooks/useAppStore";
 
 import HeavyConfetti from "../components/HeavyConfetti";
 
-export default function JourneyClient() {
+export default function JournalClient() {
   const { state, isLoaded } = useAppStore();
   const streak = state.streakCount;
   const activeDayNumber = streak + 1;
@@ -18,6 +18,7 @@ export default function JourneyClient() {
   const [selectedDay, setSelectedDay] = useState(activeDayNumber);
   const [mealsPerDay, setMealsPerDay] = useState(4);
   const [mealNames, setMealNames] = useState<{[key: number]: string}>({});
+  const [firstName, setFirstName] = useState("");
   const router = useRouter();
 
   // Dynamically create the journey days
@@ -35,6 +36,14 @@ export default function JourneyClient() {
   }, [isLoaded, activeDayNumber]);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const name = localStorage.getItem("demoName") || "";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length > 0 && parts[0]) {
+        setFirstName(parts[0]);
+      }
+    }
+
     const savedMeals = localStorage.getItem('mealsPerDay');
     if (savedMeals) {
       setMealsPerDay(parseInt(savedMeals, 10));
@@ -122,7 +131,28 @@ export default function JourneyClient() {
       <TopAppBar />
 
       <main className="px-margin-mobile pt-4 pb-10 flex flex-col gap-4">
-        
+        {activeDayNumber <= 14 ? (
+          <section className="bg-gradient-to-r from-[#eef7f0] to-[#f8fcf9] rounded-[20px] p-4 border border-secondary/20 shadow-sm flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-500">
+            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+              <span className="material-symbols-outlined text-[18px]">info</span>
+            </div>
+            <p className="text-[13px] text-on-surface-variant leading-snug font-medium">
+              Erfasse 14 Tage lang Mahlzeiten & Symptome für eine präzise Analyse.
+            </p>
+          </section>
+        ) : (
+          <button onClick={() => router.push('/analyse')} className="w-full text-left bg-gradient-to-r from-[#fffdf0] to-[#fef3c7] rounded-[20px] p-4 border border-primary/20 shadow-sm flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-500 cursor-pointer transition-transform active:scale-95 hover:shadow-md">
+            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+              <span className="material-symbols-outlined text-[18px]">workspace_premium</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-[13px] text-primary/90 leading-snug font-medium">
+                Klasse{firstName ? <>, <span className="font-bold">{firstName}</span></> : ''}! Du hast alle Daten erfasst. Deine persönliche Analyse ist jetzt verfügbar.
+              </p>
+            </div>
+          </button>
+        )}
+
         {/* Combined Discovery Phase & Activity Log Card */}
         <section className={`${activeDayNumber > 14 ? 'bg-gradient-to-br from-[#fffdf0] to-[#fef3c7]' : 'bg-white'} rounded-[28px] shadow-sm border border-secondary/20 relative overflow-hidden p-5 flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100`}>
           
@@ -130,12 +160,12 @@ export default function JourneyClient() {
           <div>
             <div className="flex justify-between items-end mb-2">
               <div>
-                <p className="text-on-surface-variant text-[12px] font-medium mb-0.5">
-                  Discovery Phase
-                </p>
                 <h2 className="font-bold text-[20px] text-primary leading-tight">
-                  {activeDayNumber > 14 ? "Completed! 🎉" : `Day ${activeDayNumber} of 14`}
+                  Discovery Phase
                 </h2>
+                <p className="text-on-surface-variant text-[13px] font-medium mt-0.5">
+                  {activeDayNumber > 14 ? "Completed! 🎉" : `Day ${activeDayNumber} of 14`}
+                </p>
               </div>
               <div className="flex items-center gap-1">
                 <span className="font-bold text-[18px] text-tertiary">
@@ -302,7 +332,7 @@ export default function JourneyClient() {
           
           <button 
             onClick={() => router.push('/analyse')}
-            className="w-full mt-1 py-3.5 bg-primary text-white font-bold text-[16px] rounded-[16px] transition-all hover:scale-[1.02] active:scale-95 shadow-md flex justify-center items-center gap-2">
+            className="btn-primary mt-1">
             View Full Log{" "}
             <span className="material-symbols-outlined text-[20px]">
               arrow_forward

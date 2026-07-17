@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navItems = [
-  { href: "/", icon: "home", label: "Home" },
-  { href: "/journey", icon: "calendar_today", label: "Journal" },
-  { href: "/log", icon: "add", label: "Add" },
+  { href: "/", icon: "home", label: "Start" },
+  { href: "/journal", icon: "calendar_today", label: "Journal" },
+  { href: "/log", icon: "add", label: "Neu" },
   { href: "/analyse", icon: "insights", label: "Analyse" },
   { href: "/wissenpfad", icon: "menu_book", label: "Wissenpfad" },
 ];
@@ -63,23 +63,23 @@ export default function BottomNavBar() {
 
       {/* Professional Circular Action Menu */}
       {isAddMenuOpen && (
-        <div className="fixed bottom-[110px] left-1/2 z-50 flex w-full max-w-[440px] -translate-x-1/2 items-center justify-center gap-6 px-5 animate-in slide-in-from-bottom-4 fade-in duration-200">
+        <div className="fixed bottom-[110px] left-1/2 z-50 flex w-full max-w-[440px] -translate-x-1/2 items-center justify-center gap-8 px-5 animate-in slide-in-from-bottom-4 fade-in duration-200">
           <Link
             href="/log/meal"
-            className="flex h-16 w-16 flex-col items-center justify-center rounded-full bg-white text-on-surface shadow-2xl border border-secondary/10 transition-transform active:scale-95 hover:scale-105"
+            className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white text-on-surface shadow-2xl border border-secondary/10 transition-transform active:scale-95 hover:scale-105"
             onClick={() => setAddMenuOpen(false)}
           >
-            <span className="material-symbols-outlined text-primary" style={{ fontSize: "28px", fontVariationSettings: `"FILL" 1` }}>restaurant</span>
-            <span className="text-[10px] font-bold mt-0.5">Meal</span>
+            <span className="material-symbols-outlined text-[#78CDFB]" style={{ fontSize: "32px", fontVariationSettings: `"FILL" 1` }}>restaurant</span>
+            <span className="text-[12px] font-bold mt-1">Mahlzeit</span>
           </Link>
           
           <Link
             href="/log/symptom"
-            className="flex h-16 w-16 flex-col items-center justify-center rounded-full bg-white text-on-surface shadow-2xl border border-secondary/10 transition-transform active:scale-95 hover:scale-105"
+            className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white text-on-surface shadow-2xl border border-secondary/10 transition-transform active:scale-95 hover:scale-105"
             onClick={() => setAddMenuOpen(false)}
           >
-            <span className="material-symbols-outlined text-[#0284c7]" style={{ fontSize: "28px", fontVariationSettings: `"FILL" 1` }}>monitor_heart</span>
-            <span className="text-[10px] font-bold mt-0.5">Symptom</span>
+            <span className="material-symbols-outlined text-[#4B202C]" style={{ fontSize: "32px", fontVariationSettings: `"FILL" 1` }}>health_and_safety</span>
+            <span className="text-[12px] font-bold mt-1">Symptome</span>
           </Link>
         </div>
       )}

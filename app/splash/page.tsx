@@ -3,7 +3,7 @@ import SplashClient from "./SplashClient";
 
 export const metadata: Metadata = {
   title: "Viatolea — Welcome",
-  description: "Your path to dietary wellness starts here.",
+  description: "",
 };
 
 export default function SplashPage() {

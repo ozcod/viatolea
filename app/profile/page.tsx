@@ -9,8 +9,8 @@ export default function ProfilePage() {
   
   // State for interactive elements
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState("Jane Doe");
-  const [email, setEmail] = useState("jane.doe@example.com");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [notifications, setNotifications] = useState(true);
   const [diet, setDiet] = useState("Omnivore");
   const [mealsPerDay, setMealsPerDay] = useState(3);

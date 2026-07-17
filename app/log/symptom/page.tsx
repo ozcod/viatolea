@@ -160,9 +160,11 @@ export default function SymptomHistoryPage() {
           </div>
           
           <div className="pt-2">
-            <span className="material-symbols-outlined text-on-surface-variant transition-transform duration-300 bg-white border border-secondary/10 shadow-sm rounded-full p-1.5" style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}>
-              {isExpanded ? 'close' : 'edit'}
-            </span>
+            <div className="flex items-center justify-center w-8 h-8 transition-transform duration-300 bg-white border border-secondary/10 shadow-sm rounded-full" style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+              <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
+                {isExpanded ? 'close' : 'edit'}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -226,18 +228,20 @@ export default function SymptomHistoryPage() {
                 <span className="font-bold text-[12px] uppercase tracking-wider" style={{ color: severity === 5 ? "#ef4444" : "var(--color-outline-variant)" }}>Stark</span>
               </div>
             </div>
-            <div className="flex gap-3">
+            <div className="flex justify-center gap-6 mt-2">
               <button 
                 onClick={() => setActiveMealId(null)}
-                className="flex-1 py-4 rounded-[20px] font-bold text-on-surface-variant bg-white border border-secondary/20 hover:bg-[#f8fafc] hover:border-secondary/40 transition-all shadow-sm"
+                className="w-16 h-16 rounded-full flex items-center justify-center text-[#1D262B] bg-[#F1F8F2] border border-[#8AC590]/20 hover:bg-[#8AC590]/20 transition-all shadow-sm hover:scale-105 active:scale-95"
+                aria-label="Abbrechen"
               >
-                Abbrechen
+                <span className="material-symbols-outlined text-[32px]">close</span>
               </button>
               <button 
                 onClick={() => handleSaveSymptoms(dayNumber, meal.id)}
-                className="flex-[2] py-4 rounded-[20px] font-bold text-white transition-all bg-primary shadow-lg hover:scale-[1.02] active:scale-95"
+                className="w-16 h-16 rounded-full flex items-center justify-center text-white bg-[#8AC590] shadow-md transition-all hover:scale-105 active:scale-95"
+                aria-label="Speichern"
               >
-                Speichern
+                <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: `'FILL' 1, 'wght' 700` }}>check</span>
               </button>
             </div>
           </div>

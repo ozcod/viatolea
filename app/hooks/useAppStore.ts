@@ -62,7 +62,18 @@ export function useAppStore() {
   const addMeal = (meal: LoggedMeal) => {
     setState((prev) => {
       const nextMeals = [...prev.loggedMeals, meal];
-      const next = { ...prev, loggedMeals: nextMeals };
+      
+      const activeDay = prev.streakCount + 1;
+      const mealsToday = nextMeals.filter((m) => m.dayNumber === activeDay);
+      const uniqueMealTimes = new Set(mealsToday.map(m => m.time));
+      
+      let nextStreakCount = prev.streakCount;
+      // Increment streak if 3 distinct meals (e.g. Breakfast, Lunch, Dinner) are logged today
+      if (uniqueMealTimes.size >= 3) {
+        nextStreakCount += 1;
+      }
+
+      const next = { ...prev, loggedMeals: nextMeals, streakCount: nextStreakCount };
       localStorage.setItem("viatolea_appState", JSON.stringify(next));
       return next;
     });

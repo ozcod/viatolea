@@ -1,178 +1,168 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showDemoModal, setShowDemoModal] = useState(false);
-  const [demoName, setDemoName] = useState("");
+  const [repeatPassword, setRepeatPassword] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [acceptedMedical, setAcceptedMedical] = useState(false);
 
   const handleSignUp = (e: React.FormEvent) => {
     e.preventDefault();
-    // Proceed to journey directly for the prototype
-    router.push("/journey");
+    if (password !== repeatPassword) {
+      alert("Die Passwörter stimmen nicht überein.");
+      return;
+    }
+    if (!acceptedTerms || !acceptedMedical) {
+      alert("Bitte akzeptieren Sie die Bedingungen, um fortzufahren.");
+      return;
+    }
+    router.push("/");
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", width: "100%", minHeight: "100vh", backgroundColor: "var(--color-mint-surface)", position: "relative", overflow: "hidden", boxSizing: "border-box" }}>
+    <div className="min-h-screen w-full flex flex-col relative bg-[#F1F8F2] overflow-hidden">
       
-      {/* Background Ornaments */}
-      <div style={{ position: "absolute", top: "-50px", left: "-50px", width: "200px", height: "200px", background: "var(--color-primary-container)", borderRadius: "9999px", filter: "blur(60px)", opacity: 0.3, zIndex: 0 }} />
-      <div style={{ position: "absolute", bottom: "-100px", right: "-50px", width: "300px", height: "300px", background: "var(--color-water-accent)", borderRadius: "9999px", filter: "blur(80px)", opacity: 0.2, zIndex: 0 }} />
+      {/* Blurred App Background Skeleton */}
+      <div className="absolute inset-0 z-0 flex flex-col blur-[8px] opacity-60 pointer-events-none scale-105">
+        <div className="h-20 bg-white/80 w-full shadow-sm flex items-end px-6 pb-4">
+          <div className="w-32 h-6 bg-gray-200 rounded-full"></div>
+        </div>
+        <div className="flex-1 p-6 flex flex-col gap-6">
+          <div className="w-full h-40 bg-white/80 rounded-[28px] shadow-sm"></div>
+          <div className="w-full h-64 bg-white/80 rounded-[28px] shadow-sm"></div>
+        </div>
+        <div className="h-24 bg-white/80 w-full border-t border-gray-100 flex justify-around items-center px-6">
+          <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
+          <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
+          <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
+        </div>
+      </div>
 
-      <main style={{ display: "flex", flexDirection: "column", flex: 1, width: "100%", maxWidth: "440px", margin: "0 auto", padding: "24px", boxSizing: "border-box", position: "relative", zIndex: 1 }}>
+      {/* Soft Background Ornaments over the skeleton */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-40 pointer-events-none z-0" style={{ background: "#78CDFB" }} />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full blur-[80px] opacity-30 pointer-events-none z-0" style={{ background: "#8AC590" }} />
+      
+      <main className="flex-1 w-full max-w-[480px] mx-auto p-6 flex flex-col justify-center relative z-10">
         
-        {/* Top Right Demo Button */}
-        <div style={{ display: "flex", justifyContent: "flex-end", width: "100%", marginBottom: "4px" }}>
+        <div className="bg-white/95 backdrop-blur-xl rounded-[32px] p-8 md:p-10 shadow-xl border border-white/50 flex flex-col gap-8 relative overflow-hidden">
+          
+          {/* Close Button */}
           <button 
-            onClick={() => setShowDemoModal(true)}
-            style={{ color: "var(--color-primary)", fontWeight: "bold", fontSize: "14px", background: "none", border: "none", cursor: "pointer", padding: "4px 8px" }}
+            onClick={() => router.push('/welcome')}
+            className="absolute top-6 right-6 w-8 h-8 flex items-center justify-center rounded-full bg-[#F1F8F2] hover:bg-[#8AC590]/20 text-[#1D262B]/60 hover:text-[#1D262B] transition-colors"
           >
-            Use app demo &rarr;
+            <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
-        </div>
 
-        {/* Header / Logo */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "20px", marginBottom: "32px", width: "100%" }}>
-          <img src="/logo.png" alt="Viatolea" style={{ height: "40px", width: "auto", objectFit: "contain", marginBottom: "24px" }} />
-          <h1 style={{ fontFamily: "var(--font-literata)", fontSize: "32px", fontWeight: "bold", color: "var(--color-primary)", textAlign: "center", margin: "0 0 8px 0" }}>
-            Create Account
-          </h1>
-          <p style={{ color: "var(--color-on-surface-variant)", fontSize: "16px", textAlign: "center", margin: 0 }}>
-            Start building your personal library today.
-          </p>
-        </div>
-
-        {/* Sign Up Form Card */}
-        <form 
-          onSubmit={handleSignUp}
-          className="bg-white border border-secondary/10 shadow-lg" 
-          style={{ width: "100%", borderRadius: "24px", padding: "32px 24px", display: "flex", flexDirection: "column", gap: "20px", boxSizing: "border-box" }}
-        >
-          
-          {/* Name Input */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", boxSizing: "border-box" }}>
-            <label style={{ fontSize: "14px", fontWeight: "bold", color: "var(--color-on-surface)", paddingLeft: "4px" }}>
-              Full Name
-            </label>
-            <div style={{ position: "relative", width: "100%" }}>
-              <span className="material-symbols-outlined text-on-surface-variant" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "20px" }}>person</span>
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="bg-surface-container-low border border-outline-variant text-on-surface-variant transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                placeholder="Jane Doe"
-                style={{ width: "100%", padding: "16px 16px 16px 48px", borderRadius: "16px", fontSize: "16px", boxSizing: "border-box" }}
-              />
+          <div className="text-center mt-2">
+            <div className="h-14 mx-auto flex items-center justify-center mb-6">
+              <img src="/logo.png" alt="Viatolea Logo" className="h-full w-auto object-contain" />
             </div>
+            
+            <h1 className="text-[26px] font-bold mb-3 tracking-tight leading-tight" style={{ color: "#1D262B" }}>
+              Willkommen bei viatolea!
+            </h1>
+            <p className="text-[15px] leading-relaxed font-medium" style={{ color: "#1D262B", opacity: 0.8 }}>
+              Dein Eignungscheck war erfolgreich. Lege nun ein sicheres Passwort für dein Gesundheitstagebuch fest.
+            </p>
           </div>
 
-          {/* Email Input */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", boxSizing: "border-box" }}>
-            <label style={{ fontSize: "14px", fontWeight: "bold", color: "var(--color-on-surface)", paddingLeft: "4px" }}>
-              Email address
-            </label>
-            <div style={{ position: "relative", width: "100%" }}>
-              <span className="material-symbols-outlined text-on-surface-variant" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "20px" }}>mail</span>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="bg-surface-container-low border border-outline-variant text-on-surface-variant transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                placeholder="you@example.com"
-                style={{ width: "100%", padding: "16px 16px 16px 48px", borderRadius: "16px", fontSize: "16px", boxSizing: "border-box" }}
-              />
+          <form onSubmit={handleSignUp} className="flex flex-col gap-6">
+            
+            <div className="flex flex-col gap-2">
+              <label className="text-[14px] font-bold" style={{ color: "#1D262B" }}>E-Mail-Adresse</label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#1D262B]/40">mail</span>
+                <input 
+                  type="email" 
+                  value="max.mustermann@beispiel.de" 
+                  readOnly 
+                  disabled
+                  className="w-full pl-12 pr-4 py-4 rounded-[16px] text-[15px] border-none outline-none cursor-not-allowed font-medium"
+                  style={{ backgroundColor: "#F1F8F2", color: "#1D262B", opacity: 0.7 }}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Password Input */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", boxSizing: "border-box" }}>
-            <label style={{ fontSize: "14px", fontWeight: "bold", color: "var(--color-on-surface)", paddingLeft: "4px" }}>
-              Password
-            </label>
-            <div style={{ position: "relative", width: "100%" }}>
-              <span className="material-symbols-outlined text-on-surface-variant" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "20px" }}>lock</span>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="bg-surface-container-low border border-outline-variant text-on-surface-variant transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                placeholder="••••••••"
-                style={{ width: "100%", padding: "16px 16px 16px 48px", borderRadius: "16px", fontSize: "16px", boxSizing: "border-box" }}
-              />
+            <div className="flex flex-col gap-2">
+              <label className="text-[14px] font-bold" style={{ color: "#1D262B" }}>Passwort</label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#1D262B]/40">lock</span>
+                <input 
+                  type="password" 
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full pl-12 pr-4 py-4 rounded-[16px] text-[15px] bg-white border border-[#1D262B]/10 transition-all focus:outline-none focus:ring-2 focus:ring-[#8AC590] focus:border-[#8AC590] font-medium"
+                  placeholder="Dein Passwort"
+                  style={{ color: "#1D262B" }}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Submit Button */}
-          <div style={{ width: "100%", marginTop: "12px", boxSizing: "border-box" }}>
-            <button
+            <div className="flex flex-col gap-2">
+              <label className="text-[14px] font-bold" style={{ color: "#1D262B" }}>Passwort wiederholen</label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#1D262B]/40">lock_reset</span>
+                <input 
+                  type="password" 
+                  required
+                  value={repeatPassword}
+                  onChange={(e) => setRepeatPassword(e.target.value)}
+                  className="w-full pl-12 pr-4 py-4 rounded-[16px] text-[15px] bg-white border border-[#1D262B]/10 transition-all focus:outline-none focus:ring-2 focus:ring-[#8AC590] focus:border-[#8AC590] font-medium"
+                  placeholder="Passwort wiederholen"
+                  style={{ color: "#1D262B" }}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 mt-2">
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <div className="relative flex items-center justify-center w-6 h-6 rounded-[8px] border flex-shrink-0 mt-0.5 transition-colors" 
+                  style={{ 
+                    backgroundColor: acceptedTerms ? "#8AC590" : "transparent",
+                    borderColor: acceptedTerms ? "#8AC590" : "#1D262B33" 
+                  }}
+                >
+                  <input type="checkbox" className="sr-only" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} required />
+                  {acceptedTerms && <span className="material-symbols-outlined text-white text-[16px] font-bold">check</span>}
+                </div>
+                <span className="text-[14px] leading-snug font-medium" style={{ color: "#1D262B", opacity: 0.85 }}>
+                  Ich akzeptiere die Nutzungsbedingungen und Datenschutzbestimmungen.
+                </span>
+              </label>
+
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <div className="relative flex items-center justify-center w-6 h-6 rounded-[8px] border flex-shrink-0 mt-0.5 transition-colors" 
+                  style={{ 
+                    backgroundColor: acceptedMedical ? "#8AC590" : "transparent",
+                    borderColor: acceptedMedical ? "#8AC590" : "#1D262B33" 
+                  }}
+                >
+                  <input type="checkbox" className="sr-only" checked={acceptedMedical} onChange={(e) => setAcceptedMedical(e.target.checked)} required />
+                  {acceptedMedical && <span className="material-symbols-outlined text-white text-[16px] font-bold">check</span>}
+                </div>
+                <span className="text-[14px] leading-snug font-medium" style={{ color: "#1D262B", opacity: 0.85 }}>
+                  Ich bestätige, dass ich die App nicht als Ersatz für eine akute ärztliche Behandlung nutze.
+                </span>
+              </label>
+            </div>
+
+            <button 
               type="submit"
-              className="bg-primary text-white squishy-button shadow-md transition-all"
-              style={{ width: "100%", padding: "16px", borderRadius: "16px", display: "flex", justifyContent: "center", alignItems: "center", fontSize: "18px", fontWeight: "bold", borderBottomColor: "#4a6548", borderBottomWidth: "3px", boxSizing: "border-box", border: "none" }}
+              className="btn-primary mt-4"
             >
-              Sign Up
+              Konto erstellen & Starten
+              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
             </button>
-          </div>
-          
-        </form>
-
-        {/* Footer Links */}
-        <div style={{ marginTop: "24px", display: "flex", justifyContent: "center", width: "100%", gap: "8px" }}>
-          <span style={{ color: "var(--color-on-surface-variant)", fontSize: "15px" }}>Already have an account?</span>
-          <Link href="/signin" style={{ color: "var(--color-primary)", fontWeight: "bold", fontSize: "15px", textDecoration: "none" }}>
-            Sign in
-          </Link>
+            
+          </form>
         </div>
       </main>
-
-      {/* Demo Modal */}
-      {showDemoModal && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.4)", padding: "20px" }}>
-          <div className="bg-white rounded-2xl shadow-2xl animate-in zoom-in-95" style={{ width: "100%", maxWidth: "320px", padding: "24px", display: "flex", flexDirection: "column", gap: "16px", boxSizing: "border-box" }}>
-            <h3 style={{ fontSize: "20px", fontWeight: "bold", color: "var(--color-primary)", margin: 0 }}>Start Demo</h3>
-            <p style={{ fontSize: "14px", color: "var(--color-on-surface-variant)", margin: 0 }}>Please enter your name to personalize your demo experience.</p>
-            <input 
-              type="text" 
-              placeholder="Your Name" 
-              value={demoName} 
-              onChange={(e) => setDemoName(e.target.value)}
-              className="bg-surface-container-low border border-outline-variant text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-              style={{ width: "100%", padding: "12px 16px", borderRadius: "12px", fontSize: "16px", boxSizing: "border-box" }}
-            />
-            <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
-              <button 
-                onClick={() => setShowDemoModal(false)}
-                style={{ flex: 1, padding: "12px", borderRadius: "12px", background: "var(--color-surface-container-high)", color: "var(--color-on-surface)", fontWeight: "bold", border: "none" }}
-              >
-                Cancel
-              </button>
-              <button 
-                onClick={() => {
-                  if (demoName.trim()) {
-                    if (typeof window !== "undefined") {
-                      localStorage.setItem('demoName', demoName);
-                    }
-                    router.push("/journey");
-                  }
-                }}
-                className="bg-primary text-white"
-                style={{ flex: 1, padding: "12px", borderRadius: "12px", fontWeight: "bold", border: "none" }}
-              >
-                Start
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

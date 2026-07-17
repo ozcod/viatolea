@@ -20,9 +20,15 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Viatolea — Your Path to Dietary Wellness",
+  title: {
+    template: "%s | viatolea",
+    default: "viatolea",
+  },
+  icons: {
+    icon: '/icon.png',
+  },
   description:
-    "Track meals, log symptoms, and discover what fuels your body best with Viatolea — a 14-day journey to a healthier lifestyle.",
+    "Track meals, log symptoms, and discover what fuels your body best with viatolea — a 14-day journey to a healthier lifestyle.",
 };
 
 export const viewport = {

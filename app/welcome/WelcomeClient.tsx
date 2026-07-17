@@ -50,23 +50,23 @@ const InsightsIcon = () => (
 
 const slides = [
   {
-    eyebrow: "Meal Journal",
-    title: "Track every bite you love.",
-    body: "Log meals in seconds and build a personal library of what truly fuels you.",
+    eyebrow: "Mahlzeiten-Tagebuch",
+    title: "Verfolge jeden Bissen, den du liebst.",
+    body: "Erfasse Mahlzeiten in Sekunden und baue eine persönliche Bibliothek auf, die zeigt, was dich wirklich antreibt.",
     Icon: MealIcon,
     blobs: ["var(--color-primary)", "var(--color-water-accent)", "var(--color-tertiary-fixed)"]
   },
   {
-    eyebrow: "Symptom Log",
-    title: "Notice how you feel.",
-    body: "Record allergy reactions and symptoms alongside meals — clearly and privately.",
+    eyebrow: "Symptom-Tagebuch",
+    title: "Achte darauf, wie du dich fühlst.",
+    body: "Erfasse allergische Reaktionen und Symptome neben Mahlzeiten — übersichtlich und privat.",
     Icon: SymptomIcon,
     blobs: ["var(--color-water-accent)", "var(--color-primary-fixed)", "var(--color-primary)"]
   },
   {
-    eyebrow: "Smart Insights",
-    title: "Uncover your triggers.",
-    body: "Spot patterns between foods and symptoms so you can eat with confidence.",
+    eyebrow: "Smarte Erkenntnisse",
+    title: "Entdecke deine Auslöser.",
+    body: "Erkenne Muster zwischen Lebensmitteln und Symptomen, um mit Zuversicht zu essen.",
     Icon: InsightsIcon,
     blobs: ["var(--color-tertiary-fixed)", "var(--color-primary)", "var(--color-water-accent)"]
   },
@@ -85,7 +85,7 @@ export default function WelcomeClient() {
   };
 
   const handleSkip = () => {
-    setCurrentSlide(slides.length - 1);
+    router.push("/signin");
   };
 
   const slide = slides[currentSlide];
@@ -112,7 +112,7 @@ export default function WelcomeClient() {
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
           <img src="/logo.png" alt="Viatolea" style={{ height: "32px", width: "auto", objectFit: "contain" }} />
           <button onClick={handleSkip} style={{ background: "none", border: 0, cursor: "pointer", fontWeight: 600, fontSize: "14px", color: "var(--color-on-surface-variant)", padding: "4px 8px", borderRadius: "8px" }}>
-            Skip
+            Überspringen
           </button>
         </header>
 
@@ -147,7 +147,7 @@ export default function WelcomeClient() {
                   width: idx === currentSlide ? "32px" : "8px",
                   background: idx === currentSlide ? "var(--color-primary)" : "rgba(50,106,61,0.25)"
                 }}
-                aria-label={`Go to step ${idx + 1}`}
+                aria-label={`Gehe zu Schritt ${idx + 1}`}
               />
             ))}
           </div>
@@ -157,14 +157,9 @@ export default function WelcomeClient() {
         <div style={{ paddingBottom: "16px", marginTop: "32px", width: "100%", display: "flex", justifyContent: "center" }}>
           <button
             onClick={handleNext}
-            className="squishy-button"
-            style={{ 
-              width: "100%", border: 0, cursor: "pointer", background: "var(--color-primary)", color: "white", borderRadius: "16px", padding: "16px 24px",
-              fontFamily: "var(--font-literata)", fontWeight: 600, fontSize: "20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
-              borderBottomColor: "#4a6548", borderBottomWidth: "3px", transition: "transform 0.15s ease"
-            }}
+            className="btn-primary group"
           >
-            <span>{currentSlide === slides.length - 1 ? "Get Started" : "Continue"}</span>
+            <span>{currentSlide === slides.length - 1 ? "Loslegen" : "Weiter"}</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform 0.2s ease" }}>
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>

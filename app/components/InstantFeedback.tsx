@@ -140,7 +140,7 @@ export default function InstantFeedback({ type, onClose }: InstantFeedbackProps)
         
         <button
           onClick={onClose}
-          className="w-full relative z-10 py-4 bg-primary text-white font-bold text-[18px] rounded-[20px] shadow-lg transition-transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2"
+          className="btn-primary relative z-10"
         >
           <span className="material-symbols-outlined text-[24px]">check_circle</span>
           Weiter

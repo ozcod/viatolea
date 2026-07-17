@@ -125,7 +125,7 @@ export default function MealLogPage() {
           type={feedbackType}
           onClose={() => {
             setShowCelebration(false);
-            router.push("/journey");
+            router.push("/journal");
           }}
         />
       )}
@@ -296,11 +296,7 @@ export default function MealLogPage() {
           <button
             onClick={handleSave}
             disabled={!mealTime || !mealDetails || !quantity}
-            className={`w-full py-4 mt-2 rounded-[20px] shadow-lg transition-all hover:scale-[1.02] active:scale-95 flex justify-center items-center gap-2 text-[18px] font-bold relative z-10 ${
-              mealTime && mealDetails && quantity
-                ? 'bg-primary text-white'
-                : 'bg-surface-container-high text-outline cursor-not-allowed opacity-60'
-            }`}
+            className="btn-primary mt-2 z-10"
           >
             Save Entry
           </button>

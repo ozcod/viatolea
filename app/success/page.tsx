@@ -45,11 +45,11 @@ export default function SuccessPage() {
         {/* Action Button */}
         <div style={{ marginTop: "48px", width: "100%", maxWidth: "320px", display: "flex", justifyContent: "center", boxSizing: "border-box" }}>
           <Link
-            href="/journey"
+            href="/journal"
             className="bg-primary text-white font-bold squishy-button shadow-md transition-all"
             style={{ width: "100%", padding: "16px", borderRadius: "12px", display: "flex", justifyContent: "center", alignItems: "center", fontSize: "20px", borderBottomColor: "#4a6548", borderBottomWidth: "3px", boxSizing: "border-box", textDecoration: "none" }}
           >
-            Continue Journey{" "}
+            Weiter zum Journal{" "}
             <span className="material-symbols-outlined" style={{ marginLeft: "8px" }}>
               arrow_forward
             </span>
