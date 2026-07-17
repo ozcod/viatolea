@@ -64,9 +64,9 @@ export default function IntoleranceTrendsChart() {
     plugins: {
       tooltip: {
         enabled: true,
-        // @ts-ignore
+        // @ts-expect-error
         callbacks: {
-          // @ts-ignore
+          // @ts-expect-error
           label: (context) => {
             const symptom = symptomsArray[context.dataIndex];
             return symptom ? `Severity: ${context.formattedValue} (${symptom})` : `No Symptoms Recorded`;

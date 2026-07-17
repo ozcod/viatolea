@@ -82,7 +82,7 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
               Detection Phase Ongoing
             </h2>
             <p className="text-[13px] text-on-surface-variant font-medium leading-relaxed px-2">
-              Keep logging your meals! Dietitians will review your diaries around day 11 or 12. You'll receive your analysis by day 15.
+              Keep logging your meals! Dietitians will review your diaries around day 11 or 12. You&apos;ll receive your analysis by day 15.
             </p>
           </div>
         </div>
@@ -125,7 +125,7 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
                 No Intolerance Detected
               </span>
               <p className="text-[14px] font-medium text-on-surface-variant px-1 leading-relaxed mt-1">
-                We haven't found clear signs of food intolerance in your diary.
+                We haven&apos;t found clear signs of food intolerance in your diary.
               </p>
             </div>
           )}

@@ -197,7 +197,7 @@ export default function JournalClient() {
             {journeyDays.map((day) => {
               let classes = "flex-shrink-0 snap-center flex flex-col items-center justify-center w-[calc(100%/5-0.6rem)] min-w-[56px] h-[68px] rounded-[16px] transition-all duration-300 border ";
               let icon: React.ReactNode = null;
-              let content = <span className="font-bold text-[15px]">{day.d}</span>;
+              const content = <span className="font-bold text-[15px]">{day.d}</span>;
 
               if (day.d === 14 && activeDayNumber > 14) {
                 classes += "bg-gradient-to-r from-orange-400 to-amber-500 text-white border-orange-400 shadow-md scale-[1.05] cursor-pointer";
