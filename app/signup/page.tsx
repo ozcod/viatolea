@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState } from "react";
@@ -20,6 +21,11 @@ export default function SignUpPage() {
       alert("Bitte akzeptieren Sie die Bedingungen, um fortzufahren.");
       return;
     }
+    // Always name the user Max when they sign up
+    if (typeof window !== "undefined") {
+      localStorage.setItem("demoName", "Max");
+    }
+    
     router.push("/");
   };
 

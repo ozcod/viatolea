@@ -113,8 +113,7 @@ export default function SymptomHistoryPage() {
     setTimeout(() => setShowToast(false), 3000);
   };
 
-  // Count total entries and total symptoms across all history
-  const totalEntries = history.reduce((acc, day) => acc + day.meals.length, 0);
+  // Count total symptoms across all history
   const totalSymptoms = history.reduce((acc, day) => acc + day.meals.reduce((mAcc, m) => mAcc + m.symptoms.length, 0), 0);
 
   const todayHistory = history.filter(day => day.dayNumber === streakDays);

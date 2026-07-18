@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import Image from "next/image";
 import TopAppBar from "../components/TopAppBar";
 import BottomNavBar from "../components/BottomNavBar";
 import IntoleranceTrendsChart from "../components/IntoleranceTrendsChart";
@@ -25,10 +24,10 @@ const DailyNutritionCard = ({ streakDays, loggedMeals }: { streakDays: number, l
         <header className="flex items-end justify-between">
           <div>
             <h2 className="font-bold text-[20px] text-primary leading-tight">
-              Daily Nutrition
+              Tägliche Ernährung
             </h2>
             <p className="text-on-surface-variant text-[12px] font-medium mt-0.5">
-              Day {activeDayNumber} snapshot
+              Tag {activeDayNumber} Überblick
             </p>
           </div>
           <div className="text-right">
@@ -36,7 +35,7 @@ const DailyNutritionCard = ({ streakDays, loggedMeals }: { streakDays: number, l
               {currentKcal} <span className="text-[12px] font-normal text-outline-variant">kcal</span>
             </div>
             <div className="text-[11px] font-medium text-outline-variant mt-0.5">
-              Target: 2,100 kcal
+              Ziel: 2.100 kcal
             </div>
           </div>
         </header>
@@ -79,10 +78,10 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
           </div>
           <div>
             <h2 className="font-bold text-[20px] text-primary leading-tight tracking-tight mb-1.5">
-              Detection Phase Ongoing
+              Erkennungsphase läuft
             </h2>
             <p className="text-[13px] text-on-surface-variant font-medium leading-relaxed px-2">
-              Keep logging your meals! Dietitians will review your diaries around day 11 or 12. You&apos;ll receive your analysis by day 15.
+              Erfasse weiterhin deine Mahlzeiten! Ernährungsberater werden deine Tagebücher um Tag 11 oder 12 überprüfen. Du erhältst deine Analyse bis Tag 15.
             </p>
           </div>
         </div>
@@ -101,10 +100,10 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
             <span className="material-symbols-outlined text-[32px]">assignment_turned_in</span>
           </div>
           <h2 className="font-bold text-[22px] text-primary leading-tight font-serif tracking-tight">
-            Dietitian Report
+            Ernährungsberater-Bericht
           </h2>
           <p className="text-[13px] text-outline-variant font-medium mt-1">
-            Detection Phase Completed
+            Erkennungsphase abgeschlossen
           </p>
         </div>
 
@@ -113,19 +112,19 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
           {hasIntolerance ? (
             <div className="flex flex-col items-center text-center gap-2">
               <span className="bg-error-container text-error text-[12px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                Correlation Detected
+                Korrelation entdeckt
               </span>
               <p className="text-[14px] font-medium text-on-surface-variant px-1 leading-relaxed mt-1">
-                We identified a correlation between your symptoms and <strong className="text-error">wheat/gluten</strong>.
+                Wir haben eine Korrelation zwischen deinen Symptomen und <strong className="text-error">Weizen/Gluten</strong> festgestellt.
               </p>
             </div>
           ) : (
             <div className="flex flex-col items-center text-center gap-2">
               <span className="bg-primary-container text-primary text-[12px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                No Intolerance Detected
+                Keine Intoleranz entdeckt
               </span>
               <p className="text-[14px] font-medium text-on-surface-variant px-1 leading-relaxed mt-1">
-                We haven&apos;t found clear signs of food intolerance in your diary.
+                Wir haben keine klaren Anzeichen einer Lebensmittelunverträglichkeit in deinem Tagebuch gefunden.
               </p>
             </div>
           )}
@@ -134,14 +133,14 @@ const DetectionReportCard = ({ streakDays }: { streakDays: number }) => {
         {/* Info */}
         <div className="relative z-10 w-full bg-white/60 rounded-[16px] p-3 text-center border border-white/40 shadow-sm mt-1">
            <p className="text-[12px] text-outline-variant leading-relaxed">
-             <strong>Note:</strong> Symptoms like itching, rashes, colds, or joint pain are not considered food intolerances.
+             <strong>Hinweis:</strong> Symptome wie Juckreiz, Hautausschläge, Erkältungen oder Gelenkschmerzen gelten nicht als Lebensmittelunverträglichkeiten.
            </p>
         </div>
 
         {/* Action */}
         <button className="relative z-10 w-full mt-1 py-3.5 bg-primary text-white font-bold text-[16px] rounded-[16px] transition-all hover:scale-[1.02] active:scale-95 shadow-md flex justify-center items-center gap-2">
           <span className="material-symbols-outlined text-[20px]">calendar_month</span>
-          Schedule Call
+          Anruf vereinbaren
         </button>
       </div>
     </section>
@@ -178,15 +177,15 @@ const MealSymptomLogCard = ({ streakDays, loggedMeals, loggedSymptoms }: { strea
         <div className="p-5 flex justify-between items-center relative z-30 bg-gradient-to-br from-white to-[#eef7f0] border-b border-secondary/10">
           <div>
             <h3 className="font-bold text-[20px] text-primary leading-tight mb-0.5">
-              Correlations Log
+              Korrelationsprotokoll
             </h3>
             <p className="text-on-surface-variant text-[12px] font-medium">
-              {streakDays} recorded days
+              {streakDays} erfasste Tage
             </p>
           </div>
           <button className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full shadow-sm border border-outline-variant/20 hover:bg-surface-container transition-colors active:scale-95 text-primary">
             <span className="material-symbols-outlined text-[16px]">download</span>
-            <span className="text-[12px] font-bold">Export</span>
+            <span className="text-[12px] font-bold">Exportieren</span>
           </button>
         </div>
 
@@ -208,10 +207,10 @@ const MealSymptomLogCard = ({ streakDays, loggedMeals, loggedSymptoms }: { strea
                     </div>
                     <div>
                       <h4 className="font-bold text-on-surface text-[14px] leading-tight mb-0.5">
-                        {data.correlationScore === 'High' ? 'Symptoms Recorded' : 'Perfect Day'}
+                        {data.correlationScore === 'High' ? 'Symptome erfasst' : 'Perfekter Tag'}
                       </h4>
                       <p className="text-outline-variant text-[11px] font-medium mt-0.5">
-                        {data.meals.length} Meals • {data.symptomCount} Symptoms
+                        {data.meals.length} Mahlzeiten • {data.symptomCount} Symptome
                       </p>
                     </div>
                   </div>
@@ -249,7 +248,7 @@ const MealSymptomLogCard = ({ streakDays, loggedMeals, loggedSymptoms }: { strea
                         ) : (
                           <span className="text-[#059669] text-[11px] font-bold flex items-center gap-1 mt-0.5 opacity-70">
                             <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>check_circle</span>
-                            Good
+                            Gut
                           </span>
                         )}
                       </div>
