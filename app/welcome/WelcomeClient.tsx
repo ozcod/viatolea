@@ -1,8 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 const MealIcon = () => (
   <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-xl" style={{ filter: 'drop-shadow(0px 20px 30px rgba(50,106,61,0.25))' }}>

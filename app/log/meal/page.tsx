@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import TopAppBar from "../../components/TopAppBar";
 import BottomNavBar from "../../components/BottomNavBar";
 import InstantFeedback, { FeedbackType } from "../../components/InstantFeedback";
 
-import { useAppStore, LoggedMeal, LoggedSymptom } from "../../hooks/useAppStore";
+import { useAppStore } from "../../hooks/useAppStore";
 
 export default function MealLogPage() {
   const { state, addMeal, addSymptom } = useAppStore();

@@ -50,7 +50,7 @@ export default function DemoControls() {
     if (rawState) {
       try {
         currentState = JSON.parse(rawState);
-      } catch (e) {}
+      } catch (_) {}
     }
     
     let currentDay = currentState.streakCount || 0;

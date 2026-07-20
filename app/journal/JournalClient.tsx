@@ -3,12 +3,10 @@
 import { useState, useEffect } from "react";
 import BottomNavBar from "../components/BottomNavBar";
 import TopAppBar from "../components/TopAppBar";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { useAppStore } from "../hooks/useAppStore";
-
-import HeavyConfetti from "../components/HeavyConfetti";
+import DiscoveryPhaseWidget from "../components/DiscoveryPhaseWidget";
 
 export default function JournalClient() {
   const { state, isLoaded } = useAppStore();
@@ -20,14 +18,6 @@ export default function JournalClient() {
   const [mealNames, setMealNames] = useState<{[key: number]: string}>({});
   const [firstName, setFirstName] = useState("");
   const router = useRouter();
-
-  // Dynamically create the journey days
-  const journeyDays = Array.from({ length: 14 }, (_, i) => {
-    const d = i + 1;
-    if (d <= streak) return { d, s: "completed" };
-    if (d === streak + 1) return { d, s: "active" };
-    return { d, s: "upcoming" };
-  });
 
   useEffect(() => {
     if (isLoaded) {
@@ -53,26 +43,7 @@ export default function JournalClient() {
     if (savedNames) {
       setMealNames(JSON.parse(savedNames));
     }
-    
-    // Auto-scroll to active day with a sleek delay
-    setTimeout(() => {
-      const targetDay = Math.min(14, activeDayNumber);
-      const activeBtn = document.getElementById(`day-btn-${targetDay}`);
-      const container = document.getElementById("activity-scroll");
-      if (activeBtn && container) {
-        const scrollLeft = activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
-        container.scrollTo({ left: scrollLeft, behavior: "smooth" });
-      }
-    }, 400);
   }, [activeDayNumber]);
-
-  const scrollActivity = (direction: 'left' | 'right') => {
-    const container = document.getElementById("activity-scroll");
-    if (container) {
-      const scrollAmount = container.clientWidth * 0.8;
-      container.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: "smooth" });
-    }
-  };
 
   const handleMealsChange = (newVal: number) => {
     setMealsPerDay(newVal);
@@ -105,8 +76,8 @@ export default function JournalClient() {
     if (dayNum > activeDayNumber) return null;
     const dayMeals = state.loggedMeals.filter(m => m.dayNumber === dayNum);
     return {
-      status: dayNum === activeDayNumber ? "In Progress" : "Great",
-      items: dayMeals.map(m => ({ icon: m.icon, name: m.name, status: "Done" }))
+      status: dayNum === activeDayNumber ? "In Bearbeitung" : "Großartig",
+      items: dayMeals.map(m => ({ icon: m.icon, name: m.name, status: "Erledigt" }))
     };
   };
 
@@ -119,8 +90,8 @@ export default function JournalClient() {
     } else if (mealsPerDay > dynamicItems.length) {
       dynamicItems = [...dynamicItems];
       for (let i = dynamicItems.length; i < mealsPerDay; i++) {
-        const defaultName = ["Breakfast", "Lunch", "Dinner", "Snack", "Meal 5", "Meal 6"][i] || `Meal ${i + 1}`;
-        dynamicItems.push({ icon: "restaurant", name: defaultName, status: "Pending" });
+        const defaultName = ["Frühstück", "Mittagessen", "Abendessen", "Snack", "Mahlzeit 5", "Mahlzeit 6"][i] || `Mahlzeit ${i + 1}`;
+        dynamicItems.push({ icon: "restaurant", name: defaultName, status: "Ausstehend" });
       }
     }
     detail = { ...detail, items: dynamicItems };
@@ -154,100 +125,7 @@ export default function JournalClient() {
         )}
 
         {/* Combined Discovery Phase & Activity Log Card */}
-        <section className={`${activeDayNumber > 14 ? 'bg-gradient-to-br from-[#fffdf0] to-[#fef3c7]' : 'bg-white'} rounded-[28px] shadow-sm border border-secondary/20 relative overflow-hidden p-5 flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100`}>
-          
-          {/* Discovery Phase Info */}
-          <div>
-            <div className="flex justify-between items-end mb-2">
-              <div>
-                <h2 className="font-bold text-[20px] text-primary leading-tight">
-                  Discovery Phase
-                </h2>
-                <p className="text-on-surface-variant text-[13px] font-medium mt-0.5">
-                  {activeDayNumber > 14 ? "Completed! 🎉" : `Day ${activeDayNumber} of 14`}
-                </p>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="font-bold text-[18px] text-tertiary">
-                  {Math.min(100, Math.round((activeDayNumber / 14) * 100))}%
-                </span>
-              </div>
-            </div>
-            
-            <div className="h-2 w-full bg-secondary-container/30 rounded-full overflow-hidden mb-1">
-              <div
-                className="h-full bg-gradient-to-r from-primary to-water-accent rounded-full"
-                style={{ width: `${Math.min(100, (activeDayNumber / 14) * 100)}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Activity Log Grid */}
-          <div className="relative flex items-center w-full">
-            <button onClick={() => scrollActivity('left')} className="absolute -left-2 z-10 w-8 h-8 rounded-full bg-white border border-secondary/20 flex items-center justify-center text-on-surface-variant hover:border-primary/30 hover:text-primary shadow-md">
-              <span className="material-symbols-outlined text-[18px]">chevron_left</span>
-            </button>
-            
-            <div 
-              id="activity-scroll"
-              className="flex gap-3 overflow-x-auto snap-x snap-mandatory py-2 w-full px-7"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-
-            {journeyDays.map((day) => {
-              let classes = "flex-shrink-0 snap-center flex flex-col items-center justify-center w-[calc(100%/5-0.6rem)] min-w-[56px] h-[68px] rounded-[16px] transition-all duration-300 border ";
-              let icon: React.ReactNode = null;
-              let content = <span className="font-bold text-[15px]">{day.d}</span>;
-
-              if (day.d === 14 && activeDayNumber > 14) {
-                classes += "bg-gradient-to-r from-orange-400 to-amber-500 text-white border-orange-400 shadow-md scale-[1.05] cursor-pointer";
-                icon = <span className="material-symbols-outlined text-[18px] mt-0.5" style={{ fontVariationSettings: `'FILL' 1` }}>workspace_premium</span>;
-              } else if (day.s === "completed") {
-                classes += "bg-primary text-white border-primary shadow-sm hover:scale-[1.02] cursor-pointer";
-                icon = <span className="material-symbols-outlined text-[18px] mt-0.5 opacity-90" style={{ fontVariationSettings: `'FILL' 1` }}>eco</span>;
-              } else if (day.s === "active") {
-                classes += "bg-white border-[2px] border-primary text-primary shadow-sm scale-[1.02] cursor-pointer";
-                icon = <span className="material-symbols-outlined text-[18px] mt-0.5">radio_button_checked</span>;
-              } else {
-                classes += "bg-[#f8fafc] text-outline-variant border-secondary/20 opacity-70 cursor-pointer hover:border-primary/30";
-                icon = <span className="material-symbols-outlined text-[18px] mt-0.5">lock</span>;
-              }
-
-              return (
-                <button
-                  key={day.d}
-                  id={`day-btn-${day.d}`}
-                  onClick={() => handleDayClick(day.d)}
-                  className={classes}
-                >
-                  {content}
-                  {icon}
-                </button>
-              );
-            })}
-            </div>
-            
-            <button onClick={() => scrollActivity('right')} className="absolute -right-2 z-10 w-8 h-8 rounded-full bg-white border border-secondary/20 flex items-center justify-center text-on-surface-variant hover:border-primary/30 hover:text-primary shadow-md">
-              <span className="material-symbols-outlined text-[18px]">chevron_right</span>
-            </button>
-          </div>
-          
-          {/* Confetti overlay */}
-          {activeDayNumber > 14 && <HeavyConfetti />}
-          
-          {/* Bottom Streak Banner */}
-          {activeDayNumber > 14 ? (
-            <div className="flex items-center justify-center gap-2 bg-gradient-to-r from-orange-400 to-amber-500 px-4 py-3 rounded-[16px] shadow-sm w-full transition-transform hover:scale-[1.02] mt-1 relative z-20">
-              <span className="material-symbols-outlined text-white text-[20px]">workspace_premium</span>
-              <p className="text-[15px] text-white font-bold tracking-wide">14 days streak completed!</p>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-[16px] w-full justify-center mt-1 relative z-20">
-              <span className="material-symbols-outlined text-primary text-[18px]">celebration</span>
-              <p className="text-[14px] text-primary font-medium"><b>{streak} day</b> streak!</p>
-            </div>
-          )}
-        </section>
+        <DiscoveryPhaseWidget streak={streak} onDayClick={handleDayClick} />
 
         {/* Detail Preview Section */}
         <section
@@ -264,8 +142,8 @@ export default function JournalClient() {
               <div>
                 <h4 className="font-bold text-[17px] text-primary">
                   {selectedDay > activeDayNumber
-                    ? `Day ${selectedDay} Locked`
-                    : `Day ${selectedDay} Summary`}
+                    ? `Tag ${selectedDay} gesperrt`
+                    : `Tag ${selectedDay} Zusammenfassung`}
                 </h4>
                 
                 {selectedDay === activeDayNumber ? (
@@ -276,7 +154,7 @@ export default function JournalClient() {
                     >
                       <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>remove</span>
                     </button>
-                    <span className="font-bold text-[12px] text-on-surface">{mealsPerDay} meals</span>
+                    <span className="font-bold text-[12px] text-on-surface">{mealsPerDay} Mahlzeiten</span>
                     <button 
                       onClick={() => handleMealsChange(Math.min(6, mealsPerDay + 1))}
                       className="w-6 h-6 rounded-full border border-secondary/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors active:scale-95"
@@ -286,13 +164,15 @@ export default function JournalClient() {
                   </div>
                 ) : (
                   <p className="text-[12px] font-medium text-outline-variant mt-0.5">
-                    {selectedDay > activeDayNumber ? "Check back later!" : "Review your activities"}
+                    {selectedDay > activeDayNumber ? "Komm später wieder!" : "Überprüfe deine Aktivitäten"}
                   </p>
                 )}
               </div>
             </div>
             {detail && (
-              <span className="bg-primary/10 text-primary text-[11px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider border border-primary/10">
+              <span className="bg-primary/10 text-primary text-[11px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider border border-primary/10 whitespace-nowrap flex-shrink-0 flex items-center gap-1">
+                {detail.status === "In Bearbeitung" && <span className="material-symbols-outlined text-[13px]">hourglass_empty</span>}
+                {detail.status === "Abgeschlossen" && <span className="material-symbols-outlined text-[13px]">check_circle</span>}
                 {detail.status}
               </span>
             )}
@@ -322,7 +202,7 @@ export default function JournalClient() {
                 </div>
                 <span 
                   onClick={() => router.push("/log/meal")}
-                  className={`font-bold text-[11px] px-2.5 py-1 rounded-full cursor-pointer hover:scale-105 transition-transform ${item.status === 'Done' ? 'bg-[#059669]/10 text-[#059669]' : item.status === 'Missed' ? 'bg-error/10 text-error' : 'bg-secondary/10 text-outline-variant'}`}
+                  className={`font-bold text-[11px] px-2.5 py-1 rounded-full cursor-pointer hover:scale-105 transition-transform ${item.status === 'Erledigt' ? 'bg-[#059669]/10 text-[#059669]' : item.status === 'Verpasst' ? 'bg-error/10 text-error' : 'bg-secondary/10 text-outline-variant'}`}
                 >
                   {item.status}
                 </span>
@@ -333,7 +213,7 @@ export default function JournalClient() {
           <button 
             onClick={() => router.push('/analyse')}
             className="btn-primary mt-1">
-            View Full Log{" "}
+            Vollständigen Verlauf ansehen{" "}
             <span className="material-symbols-outlined text-[20px]">
               arrow_forward
             </span>

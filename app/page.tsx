@@ -7,6 +7,7 @@ import BottomNavBar from "./components/BottomNavBar";
 
 import { useAppStore } from "./hooks/useAppStore";
 import HeavyConfetti from "./components/HeavyConfetti";
+import DiscoveryPhaseWidget from "./components/DiscoveryPhaseWidget";
 
 export default function Home() {
   const { state } = useAppStore();
@@ -15,6 +16,15 @@ export default function Home() {
 
   const [firstName, setFirstName] = useState("");
   const [dismissedMealId, setDismissedMealId] = useState<string | null>(null);
+  const [isMilestoneCollapsed, setIsMilestoneCollapsed] = useState(false);
+
+  useEffect(() => {
+    if (streak >= 4) {
+      setIsMilestoneCollapsed(true);
+    } else {
+      setIsMilestoneCollapsed(false);
+    }
+  }, [streak]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -51,7 +61,6 @@ export default function Home() {
   const latestInsight = latestMeal && dismissedMealId !== latestMeal.id ? getInsightForMeal(latestMeal.name, latestMeal.id) : null;
 
   // Start Boost Logic: Once streak hits 3, it stays completed
-  const cycleCompleted = streak > 0 && streak % 3 === 0;
   const progressDays = streak >= 3 ? 3 : streak;
 
   const nodeSpacing = 110;
@@ -165,67 +174,118 @@ export default function Home() {
 
         {/* 1. TOP: User Welcome & Etappen-Boost */}
         <section className="relative w-full max-w-[440px] mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className={`${streak >= 3 ? 'bg-gradient-to-br from-[#fffdf0] to-[#fef3c7]' : 'bg-gradient-to-br from-white to-[#eef7f0]'} border border-primary/20 rounded-[28px] p-6 shadow-sm relative overflow-hidden flex flex-col gap-6 transition-colors duration-500`}>
-            {streak >= 3 && <HeavyConfetti />}
+          <div className={`${streak >= 3 ? 'bg-gradient-to-br from-[#fffdf0] to-[#fef3c7]' : 'bg-gradient-to-br from-white to-[#eef7f0]'} border border-primary/20 rounded-[28px] p-6 shadow-sm relative overflow-hidden flex flex-col transition-colors duration-500`}>
+            {streak >= 3 && !isMilestoneCollapsed && <HeavyConfetti />}
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            {/* Top Right Counter */}
-            <div className="absolute top-6 right-6 z-20">
-              <span className="text-[13px] text-outline-variant font-bold bg-white/50 px-2 py-0.5 rounded-full backdrop-blur-sm border border-secondary/10">{progressDays} / 3</span>
-            </div>
-
-            {/* Welcome Header */}
-            <div className="flex flex-col relative z-10">
-              <h2 className="font-bold text-[28px] text-primary leading-tight font-serif tracking-tight">Hallo{firstName ? `, ${firstName}` : ''}! 👋</h2>
-              {streak >= 3 ? (
-                <p className="text-[14px] text-on-surface-variant font-medium mt-1">
-                  3 Tage Meilenstein erreicht! 🌟 <br></br> Der Anfang ist gemacht. Bleib dran und erfasse deine Mahlzeit für <strong className="text-primary">Tag {activeDay}</strong>  🥗
-                </p>
-              ) : (
-                <p className="text-[14px] text-on-surface-variant font-medium mt-1">
-                  Erstes Ziel: <strong className="text-primary">3 Tage Meilenstein!</strong> 🎯<br />
-                  Erfasse deine Mahlzeit für Tag {activeDay}.
-                </p>
-              )}
-            </div>
-
-            {/* Etappen-Boost (Streak cycle progress) flattened */}
-            <div className="relative z-10 w-full mt-2">
-              <div className="relative">
-                {/* Progress Bar Track */}
-                <div className="absolute top-1/2 left-[15%] right-[15%] h-1.5 bg-outline-variant/30 -translate-y-1/2 z-0 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-primary to-green-400 rounded-full transition-all duration-1000" style={{ width: progressDays === 3 ? '100%' : progressDays === 2 ? '66%' : progressDays === 1 ? '33%' : '0%' }}></div>
+            {/* Collapsed State View */}
+            {isMilestoneCollapsed ? (
+              <div 
+                className="flex items-center justify-between cursor-pointer relative z-10"
+                onClick={() => setIsMilestoneCollapsed(false)}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white shadow-md border-2 border-white flex-shrink-0">
+                    <span className="material-symbols-outlined text-[24px]">workspace_premium</span>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[16px] text-primary">Stark! 🏅</h3>
+                    <p className="text-[13px] text-on-surface-variant font-medium">3-Tage-Meilenstein geschafft!</p>
+                  </div>
+                </div>
+                <button className="w-8 h-8 rounded-full bg-white/50 flex items-center justify-center text-primary shadow-sm border border-primary/10 flex-shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">expand_more</span>
+                </button>
+              </div>
+            ) : (
+              /* Expanded State View (Original Content) */
+              <div className="flex flex-col gap-6 relative z-10">
+                {/* Welcome Header */}
+                <div className="flex flex-col relative">
+                  {streak >= 3 && (
+                    <button 
+                      onClick={() => setIsMilestoneCollapsed(true)}
+                      className="absolute top-0 right-0 w-8 h-8 rounded-full bg-white/50 flex items-center justify-center text-primary shadow-sm border border-primary/10 z-30"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">expand_less</span>
+                    </button>
+                  )}
+                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 pr-10">
+                    <h2 className="font-bold text-[28px] text-primary leading-tight font-serif tracking-tight">Hallo{firstName ? `, ${firstName}` : ''}! 👋</h2>
+                    <span className="text-[13px] text-outline-variant font-bold bg-white/50 px-2 py-0.5 rounded-full backdrop-blur-sm border border-secondary/10 flex-shrink-0">{progressDays} / 3</span>
+                  </div>
+                  {streak >= 3 ? (
+                    <p className="text-[14px] text-on-surface-variant font-medium mt-1">
+                      3 Tage Meilenstein erreicht! 🌟 <br></br> Der Anfang ist gemacht. Bleib dran und erfasse deine Mahlzeit für <strong className="text-primary">Tag {activeDay}</strong>  🥗
+                    </p>
+                  ) : (
+                    <p className="text-[14px] text-on-surface-variant font-medium mt-1">
+                      Erstes Ziel: <strong className="text-primary">3 Tage Meilenstein!</strong> 🎯<br />
+                      Erfasse deine Mahlzeit für Tag {activeDay}.
+                    </p>
+                  )}
                 </div>
 
-                {/* Nodes */}
-                <div className="flex gap-4 justify-between relative z-10">
-                  {[1, 2, 3].map((d) => {
-                    const isBoxCompleted = progressDays >= d;
-                    const isBoxCurrent = progressDays === d - 1;
+                {/* Etappen-Boost (Streak cycle progress) flattened */}
+                <div className="relative w-full mt-2">
+                  <div className="relative">
+                    {/* Progress Bar Track */}
+                    <div className="absolute top-1/2 left-[15%] right-[15%] h-1.5 bg-outline-variant/30 -translate-y-1/2 z-0 rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-primary to-green-400 rounded-full transition-all duration-1000" style={{ width: progressDays === 3 ? '100%' : progressDays === 2 ? '66%' : progressDays === 1 ? '33%' : '0%' }}></div>
+                    </div>
 
-                    return (
-                      <div key={d} className="flex flex-col items-center z-10">
-                        {isBoxCompleted ? (
-                          <div className="w-[42px] h-[42px] rounded-full bg-gradient-to-br from-primary to-[#4a6548] flex items-center justify-center text-white shadow-md ring-4 ring-primary/10">
-                            <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: `'FILL' 1` }}>check</span>
+                    {/* Nodes */}
+                    <div className="flex gap-4 justify-between relative z-10">
+                      {[1, 2, 3].map((d) => {
+                        const isBoxCompleted = progressDays >= d;
+                        const isBoxCurrent = progressDays === d - 1;
+
+                        return (
+                          <div key={d} className="flex flex-col items-center z-10">
+                            {isBoxCompleted ? (
+                              <div className="w-[42px] h-[42px] rounded-full bg-gradient-to-br from-primary to-[#4a6548] flex items-center justify-center text-white shadow-md ring-4 ring-primary/10">
+                                <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: `'FILL' 1` }}>check</span>
+                              </div>
+                            ) : isBoxCurrent ? (
+                              <div className="w-[42px] h-[42px] rounded-full bg-white border-[2px] border-primary flex items-center justify-center text-primary shadow-sm">
+                                <span className="text-[15px] font-bold">{d}</span>
+                              </div>
+                            ) : (
+                              <div className="w-[42px] h-[42px] rounded-full bg-white border-[2px] border-outline-variant/30 flex items-center justify-center text-outline-variant shadow-sm">
+                                <span className="text-[15px] font-bold">{d}</span>
+                              </div>
+                            )}
                           </div>
-                        ) : isBoxCurrent ? (
-                          <div className="w-[42px] h-[42px] rounded-full bg-white border-[2px] border-primary flex items-center justify-center text-primary shadow-sm">
-                            <span className="text-[15px] font-bold">{d}</span>
-                          </div>
-                        ) : (
-                          <div className="w-[42px] h-[42px] rounded-full bg-white border-[2px] border-outline-variant/30 flex items-center justify-center text-outline-variant shadow-sm">
-                            <span className="text-[15px] font-bold">{d}</span>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
+
+        {/* Discovery Phase Card (conditionally shown when streak >= 3) */}
+        {streak >= 3 && (
+          <DiscoveryPhaseWidget 
+            streak={streak} 
+            titleOverride={
+              <>
+                <h3 className="text-[12px] text-blue-800/80 font-bold uppercase tracking-wider mb-0.5">
+                  Deine nächste Herausforderung ist
+                </h3>
+                <h2 className="font-bold text-[20px] text-primary leading-tight">
+                  Erkennungsphase
+                </h2>
+                <p className="text-on-surface-variant text-[13px] font-medium mt-0.5">
+                  {progressDays === 3 && activeDay > 14 ? "Abgeschlossen! 🎉" : `Tag ${activeDay} von 14`}
+                </p>
+              </>
+            }
+          />
+        )}
+
         {/* 2. MIDDLE: Progress Map (Deine Reise) */}
         <section className="relative w-full max-w-[440px] mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
           <div className="bg-white rounded-[32px] shadow-sm border border-secondary/20 relative overflow-hidden">

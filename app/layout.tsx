@@ -53,7 +53,7 @@ export default function RootLayout({
         {/* Material Symbols Outlined — provides the icon font used by the wireframe */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
       <body className="antialiased font-body-md bg-mint-surface text-on-surface">

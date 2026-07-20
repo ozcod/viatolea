@@ -64,10 +64,9 @@ export default function IntoleranceTrendsChart() {
     plugins: {
       tooltip: {
         enabled: true,
-        // @ts-ignore
         callbacks: {
-          // @ts-ignore
-          label: (context) => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          label: (context: any) => {
             const symptom = symptomsArray[context.dataIndex];
             return symptom ? `Severity: ${context.formattedValue} (${symptom})` : `No Symptoms Recorded`;
           },

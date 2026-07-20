@@ -93,7 +93,7 @@ const ConfettiExplosion = () => {
               width: `${p.size}px`,
               height: `${p.size}px`,
               backgroundColor: p.color,
-              // @ts-ignore
+              // @ts-expect-error css vars
               '--tx': `${p.x}px`,
               '--ty': `${p.y}px`,
               '--rot': `${p.r}deg`,

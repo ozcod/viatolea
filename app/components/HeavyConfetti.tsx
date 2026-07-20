@@ -48,7 +48,7 @@ export default function HeavyConfetti() {
               width: `${p.w}px`,
               height: `${p.h}px`,
               backgroundColor: p.color,
-              // @ts-ignore
+              // @ts-expect-error css vars
               '--tx': `${p.x}px`,
               '--ty': `${p.y}px`,
               '--rot': `${p.r}deg`,
